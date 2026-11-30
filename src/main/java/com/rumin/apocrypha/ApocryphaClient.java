@@ -4,6 +4,7 @@ import com.rumin.apocrypha.client.BloodsuckingZombieRenderer;
 import com.rumin.apocrypha.entity.BloodsuckingZombie;
 import com.rumin.apocrypha.entity.ModEntities;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.VexRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -37,5 +38,6 @@ public class ApocryphaClient {
     @SubscribeEvent
     static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event){
         event.registerEntityRenderer(ModEntities.BLOODSUCKING_ZOMBIE.get(), BloodsuckingZombieRenderer::new);
+        event.registerEntityRenderer(ModEntities.LOYAL_VEX.get(), VexRenderer::new);
     }
 }

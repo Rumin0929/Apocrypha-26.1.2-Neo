@@ -9,6 +9,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.IEventBus;
@@ -29,6 +30,18 @@ public class ModEntities {
                     .of(BloodsuckingZombie::new, MobCategory.MONSTER)
                     .sized(0.6F,1.95F)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE,id)));
+    public static final DeferredHolder<EntityType<?>,EntityType<LoyalVex>> LOYAL_VEX=
+            ENTITIES.register("loyal_vex",id->EntityType.Builder
+                    .of(LoyalVex::new,MobCategory.MONSTER)
+                    .fireImmune()
+                    .sized(0.4F,0.8F)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE,id)));
+
+
+
+
+
+
 
     public static void register(IEventBus bus){
         ENTITIES.register(bus);
@@ -37,6 +50,7 @@ public class ModEntities {
     @SubscribeEvent
     public static void attributes(EntityAttributeCreationEvent event){
         event.put(BLOODSUCKING_ZOMBIE.get(), Zombie.createAttributes().build());
+        event.put(LOYAL_VEX.get(), Vex.createAttributes().build());
     }
 
     @SubscribeEvent

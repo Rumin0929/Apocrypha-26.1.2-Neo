@@ -23,9 +23,9 @@ public class ModCreativeModeTabs {
                     .icon(() -> new ItemStack(ModItems.FOOL_CARD.get()))
                     .displayItems((itemDisplayParameters, output) -> {
                         output.accept(ModItems.FOOL_CARD);
-//                        output.accept(ModItems.MAGICIAN_CARD);
+                        output.accept(ModItems.MAGICIAN_CARD);
                         output.accept(ModItems.HIGH_PRIESTESS_CARD);
-//                        output.accept(ModItems.EMPRESS_CARD);
+                        output.accept(ModItems.EMPRESS_CARD);
 //                        output.accept(ModItems.EMPEROR_CARD);
                         output.accept(ModItems.HIEROPHANT_CARD);
 //                        output.accept(ModItems.LOVERS_CARD);
@@ -37,7 +37,7 @@ public class ModCreativeModeTabs {
 //                        output.accept(ModItems.HANGED_MAN_CARD);
                         output.accept(ModItems.DEATH_CARD);
 //                        output.accept(ModItems.TEMPERANCE_CARD);
-//                        output.accept(ModItems.DEVIL_CARD);
+                        output.accept(ModItems.DEVIL_CARD);
                         output.accept(ModItems.TOWER_CARD);
                         output.accept(ModItems.STAR_CARD);
                         output.accept(ModItems.MOON_CARD);

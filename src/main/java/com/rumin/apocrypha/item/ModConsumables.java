@@ -18,6 +18,9 @@ public class ModConsumables {
                     new ClearAllStatusEffectsConsumeEffect()
             ).build();
 
+    public static final Consumable MAGICIAN_CARD = ModConsumables.defaultTarot().build();
+    public static final Consumable EMPRESS_CARD = ModConsumables.defaultTarot().build();
+
     public static final Consumable HIGH_PRIESTESS_CARD =ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
@@ -64,6 +67,7 @@ public class ModConsumables {
                     )
             ).build();
 
+    public static final Consumable DEVIL_CARD = ModConsumables.defaultTarot().build();
     public static final Consumable TOWER_CARD = ModConsumables.defaultTarot().build();
     public static final Consumable STAR_CARD = ModConsumables.defaultTarot().build();
     public static final Consumable MOON_CARD = ModConsumables.defaultTarot().build();
