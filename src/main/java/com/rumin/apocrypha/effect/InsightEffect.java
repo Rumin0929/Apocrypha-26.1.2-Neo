@@ -25,14 +25,14 @@ public class InsightEffect extends MobEffect {
     public static void insight(PlayerTickEvent.Post event){
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer))return;
         if (!(serverPlayer.hasEffect(ApocryphaModEffects.INSIGHT)))return;
-        if (serverPlayer.tickCount%200!=0)return;
+        if (serverPlayer.tickCount%300!=0)return;
 
         ServerLevel level=(ServerLevel) serverPlayer.level();
         for (LivingEntity mob :level.getEntitiesOfClass(
                 LivingEntity.class,
-                serverPlayer.getBoundingBox().inflate(16),
+                serverPlayer.getBoundingBox().inflate(64),
                 e->!(e instanceof Player))){
-            mob.addEffect(new MobEffectInstance(MobEffects.GLOWING,100,0));
+            mob.addEffect(new MobEffectInstance(MobEffects.GLOWING,160,0));
         }
         serverPlayer.removeEffect(MobEffects.DARKNESS);
         serverPlayer.removeEffect(MobEffects.BLINDNESS);

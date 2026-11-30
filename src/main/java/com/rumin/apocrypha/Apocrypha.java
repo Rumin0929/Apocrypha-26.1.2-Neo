@@ -5,6 +5,7 @@ import com.rumin.apocrypha.effect.ApocryphaModEffects;
 import com.rumin.apocrypha.entity.ModEntities;
 import com.rumin.apocrypha.item.ModCreativeModeTabs;
 import com.rumin.apocrypha.item.ModItems;
+import com.rumin.apocrypha.sounds.ModSoundEvents;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import org.slf4j.Logger;
@@ -47,6 +48,7 @@ public class Apocrypha {
         ModCreativeModeTabs.register(modEventBus);
         ApocryphaModEffects.register(modEventBus);
         ModEntities.register(modEventBus);
+        ModSoundEvents.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (Apocrypha) to respond directly to events.
@@ -72,7 +74,7 @@ public class Apocrypha {
 
 //原版创造模式物品栏
 
-//建筑方块
+//    建筑方块
     public void addCreative1(BuildCreativeModeTabContentsEvent event){
         if (event.getTabKey()==CreativeModeTabs.BUILDING_BLOCKS){
             event.accept(ModBlocks.SILVER_BLOCK);
@@ -106,6 +108,7 @@ public class Apocrypha {
             event.accept(ModItems.SILVER_CHESTPLATE);
             event.accept(ModItems.SILVER_LEGGINGS);
             event.accept(ModItems.SILVER_BOOTS);
+            event.accept(ModItems.WHITE_KEY);
         }
     }
 

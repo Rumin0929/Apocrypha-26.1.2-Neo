@@ -1,5 +1,6 @@
 package com.rumin.apocrypha.effect;
 
+import com.rumin.apocrypha.sounds.ModSoundEvents;
 import com.rumin.apocrypha.tag.ModDamageTypeTags;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -18,17 +19,19 @@ public class WaferEffect extends MobEffect {
 
     public static void damageHandler(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
-        if (!(serverPlayer.hasEffect(ApocryphaModEffects.WAFER))) return ;
+        if (!(serverPlayer.hasEffect(ApocryphaModEffects.WAFER))) return;
         event.setAmount(event.getOriginalAmount() * 0.5F);
 
         //与幽灵buff的联动
         if (serverPlayer.hasEffect(ApocryphaModEffects.GHOST)) {
+            if (event.getSource().is(ModDamageTypeTags.HOSTILE_DAMAGE)
+                    && serverPlayer.hasEffect(ApocryphaModEffects.DIVINE_AEGIS)) return;
             if (event.getSource().is(ModDamageTypeTags.GHOST_IMMUNE_TO)) return;
             if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
             event.setCanceled(true);
             serverPlayer.addEffect(new MobEffectInstance(ApocryphaModEffects.INVULNERABILITY, 20, 0));
             Level level = serverPlayer.level();
-            level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.RESPAWN_ANCHOR_DEPLETE, SoundSource.PLAYERS, 1.0F, 1.0F);
+            level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), ModSoundEvents.SHIELD_BROKE, SoundSource.PLAYERS, 1.0F, 1.0F);
             ApocryphaModEffects.removeIrremovable(serverPlayer, ApocryphaModEffects.WAFER);
         }
     }

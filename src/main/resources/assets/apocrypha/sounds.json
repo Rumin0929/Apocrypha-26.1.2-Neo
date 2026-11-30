@@ -1,0 +1,6 @@
+{
+  "shield_broke":{
+    "subtitle": "subtitles.apocrypha.shield_broke",
+    "sounds": ["apocrypha:shield_broke"]
+  }
+}

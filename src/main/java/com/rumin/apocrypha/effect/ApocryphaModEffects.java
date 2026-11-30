@@ -37,12 +37,14 @@ public class ApocryphaModEffects {
                 {
                     addAttributeModifier(Attributes.ATTACK_DAMAGE,
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.ghost"),
-                            10.0, AttributeModifier.Operation.ADD_VALUE);
+                            0.35, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
                 }
             });
     public static final DeferredHolder<MobEffect,MobEffect> INSIGHT=
             EFFECTS.register("insight",()->new InsightEffect(MobEffectCategory.NEUTRAL,5231103));
+    public static final DeferredHolder<MobEffect,MobEffect> DIVINE_AEGIS=
+            EFFECTS.register("divine_aegis",()->new DivineAegisEffect(MobEffectCategory.BENEFICIAL,6933444));
 
 
 //  圣遗物

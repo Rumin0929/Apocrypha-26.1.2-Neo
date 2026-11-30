@@ -78,6 +78,14 @@ public class ModConsumables {
     public static final Consumable CARD_SUN = ModConsumables.defaultTarot().build();
 
 
+    public static final Consumable WHITE_KEY =ModConsumables.defaultTarot()
+            .onConsume(
+                    new ApplyStatusEffectsConsumeEffect(
+                            new MobEffectInstance(ApocryphaModEffects.DIVINE_AEGIS,-1,0)
+                    )
+            ).build();
+
+
     public static final Consumable WAFER=ModConsumables.defaultRelic()
         .onConsume(
                 new ApplyStatusEffectsConsumeEffect(

@@ -1,6 +1,7 @@
 package com.rumin.apocrypha.listener;
 
 import com.rumin.apocrypha.Apocrypha;
+import com.rumin.apocrypha.effect.DivineAegisEffect;
 import com.rumin.apocrypha.effect.GhostEffect;
 import com.rumin.apocrypha.effect.InvulnerabilityEffect;
 import com.rumin.apocrypha.effect.WaferEffect;
@@ -22,6 +23,8 @@ public class DamageListener {
         GhostEffect.damageHandler(event);
         if (event.isCanceled())return;
         TeleportInvulnerability.damageHandler(event);
+        if (event.isCanceled())return;
+        DivineAegisEffect.damageHandler(event);
         if (event.isCanceled())return;
         InvulnerabilityEffect.damageHandler(event);
         if (event.isCanceled())return;

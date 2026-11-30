@@ -52,6 +52,7 @@ public class ModCreativeModeTabs {
 
                     }).build());
 
+    //    圣遗物物品栏
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> RELIC_TAB =
             CREATIVE_MODE_TABS.register("relic", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup2.apocrypha"))

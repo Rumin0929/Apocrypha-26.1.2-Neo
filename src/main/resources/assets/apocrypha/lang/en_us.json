@@ -26,6 +26,8 @@
   "item.apocrypha.tarot.card_moon": "The Moon (Reversed)",
   "item.apocrypha.tarot.card_sun": "The Sun (Reversed)",
 
+  "item.apocrypha.white_key": "White Key",
+
   "item.apocrypha.wafer": "The Wafer",
   "item.apocrypha.eternal_heart": "Heart of Eternity",
 
@@ -59,6 +61,7 @@
   "effect.apocrypha.hemophobia": "Hemophobia",
   "effect.apocrypha.ghost": "Ghost",
   "effect.apocrypha.insight": "Insight",
+  "effect.apocrypha.divine_aegis": "Divine Aegis",
 
 
   "itemGroup1.apocrypha": "Tarot",
@@ -66,8 +69,7 @@
 
   "death.attack.destined_death": "Destined death",
 
-
-
+  "subtitles.apocrypha.shield_broke": "Shield Broke",
 
   "apocrypha.configuration.title": "Apocrypha Configs",
   "apocrypha.configuration.section.apocrypha.common.toml": "Apocrypha Configs",

@@ -78,6 +78,12 @@ public class ModItems {
            CardSunItem::new,
             props->props.component(DataComponents.CONSUMABLE,ModConsumables.CARD_SUN).useCooldown(1.0F));
 
+
+//    其他消耗道具
+    public static final DeferredItem<Item> WHITE_KEY =ITEMS.registerSimpleItem("white_key",
+        ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.WHITE_KEY).useCooldown(5.0F));
+
+
 //    材料
     public static final DeferredItem<Item> RAW_SILVER=ITEMS.registerSimpleItem("raw_silver");
     public static final DeferredItem<Item> SILVER_INGOT=ITEMS.registerSimpleItem("silver_ingot");
@@ -106,7 +112,7 @@ public class ModItems {
             p ->new Item(p.humanoidArmor(ModArmorMaterials.SILVER, ArmorType.BOOTS)));
 
 
-
+//圣遗物
     public static final DeferredItem<Item> WAFER=ITEMS.registerSimpleItem("wafer",
             ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.WAFER).useCooldown(3.0F));
     public static final DeferredItem<Item> ETERNAL_HEART=ITEMS.registerSimpleItem("eternal_heart",

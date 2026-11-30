@@ -26,6 +26,8 @@
   "item.apocrypha.tarot.card_moon":"倒·月亮卡",
   "item.apocrypha.tarot.card_sun": "倒·太阳卡",
 
+  "item.apocrypha.white_key": "白键",
+
   "item.apocrypha.wafer":"圣饼",
   "item.apocrypha.eternal_heart": "永恒之心",
 
@@ -59,11 +61,12 @@
   "effect.apocrypha.hemophobia": "恐血",
   "effect.apocrypha.ghost":"幽灵",
   "effect.apocrypha.insight": "洞察",
-
-
+  "effect.apocrypha.divine_aegis": "神圣庇护",
 
   "itemGroup1.apocrypha":"塔罗",
   "itemGroup2.apocrypha":"圣遗物",
 
-  "death.attack.destined_death": "命中注定的死亡"
+  "death.attack.destined_death": "命中注定的死亡",
+
+  "subtitles.apocrypha.shield_broke": "屏障破碎"
 }
