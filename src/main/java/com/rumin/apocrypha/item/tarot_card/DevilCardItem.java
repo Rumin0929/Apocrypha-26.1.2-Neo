@@ -29,7 +29,7 @@ public class DevilCardItem extends Item {
                     vex.snapTo(player.getX()+offset,player.getY()+2.8,player.getZ(),0.0F,0.0F);
                     vex.finalizeSpawn(serverLevel,serverLevel.getCurrentDifficultyAt(vex.blockPosition()), EntitySpawnReason.MOB_SUMMONED,null);
                     vex.setSummoner(player);
-                    vex.setLimitedLife(20*(30+serverLevel.getRandom().nextInt(90)));
+                    vex.setLimitedLife(20*(60+serverLevel.getRandom().nextInt(60)));
                     serverLevel.addFreshEntity(vex);
                 }
                 level.playSound(null,player.getX(),player.getY(),player.getZ(), SoundEvents.EVOKER_PREPARE_SUMMON, SoundSource.PLAYERS,1.0F,1.0F);

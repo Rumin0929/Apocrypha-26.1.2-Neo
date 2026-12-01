@@ -48,7 +48,8 @@ public class ModItems {
     public static final DeferredItem<Item> DEATH_CARD=ITEMS.registerItem("tarot/death_card",
             DeathCardItem::new,
     props->props.component(DataComponents.CONSUMABLE,ModConsumables.DEATH_CARD).useCooldown(5.0F));
-    public static final DeferredItem<Item> TEMPERANCE_CARD=ITEMS.registerSimpleItem("tarot/temperance_card");
+    public static final DeferredItem<Item> TEMPERANCE_CARD=ITEMS.registerSimpleItem("tarot/temperance_card",
+            ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.TEMPERANCE_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> DEVIL_CARD=ITEMS.registerItem("tarot/devil_card",
             DevilCardItem::new,
             props->props.component(DataComponents.CONSUMABLE,ModConsumables.DEVIL_CARD).useCooldown(1.0F));

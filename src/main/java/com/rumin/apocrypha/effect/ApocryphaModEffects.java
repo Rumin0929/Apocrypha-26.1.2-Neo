@@ -5,7 +5,6 @@ import com.rumin.apocrypha.tag.ModEffectTags;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -45,6 +44,8 @@ public class ApocryphaModEffects {
             EFFECTS.register("insight",()->new InsightEffect(MobEffectCategory.NEUTRAL,5231103));
     public static final DeferredHolder<MobEffect,MobEffect> DIVINE_AEGIS=
             EFFECTS.register("divine_aegis",()->new DivineAegisEffect(MobEffectCategory.BENEFICIAL,6933444));
+    public static final DeferredHolder<MobEffect,MobEffect> TEMPERANCE=
+            EFFECTS.register("temperance",()->new TemperanceEffect(MobEffectCategory.NEUTRAL,10729632));
 
 
 //  圣遗物

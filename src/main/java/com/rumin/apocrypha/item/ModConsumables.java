@@ -67,6 +67,13 @@ public class ModConsumables {
                     )
             ).build();
 
+    public static final Consumable TEMPERANCE_CARD = ModConsumables.defaultTarot()
+            .onConsume(
+                    new ApplyStatusEffectsConsumeEffect(
+                            new MobEffectInstance(ApocryphaModEffects.TEMPERANCE,-1,0)
+                    )
+            ).build();
+
     public static final Consumable DEVIL_CARD = ModConsumables.defaultTarot().build();
     public static final Consumable TOWER_CARD = ModConsumables.defaultTarot().build();
     public static final Consumable STAR_CARD = ModConsumables.defaultTarot().build();
