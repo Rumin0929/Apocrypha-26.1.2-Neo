@@ -1,12 +1,10 @@
 package com.rumin.apocrypha.item;
 
 import com.rumin.apocrypha.Apocrypha;
+import com.rumin.apocrypha.entity.ModEntities;
 import com.rumin.apocrypha.item.tarot_card.*;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.HoeItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -81,10 +79,12 @@ public class ModItems {
             props->props.component(DataComponents.CONSUMABLE,ModConsumables.CARD_SUN).useCooldown(1.0F));
 
 
-//    其他消耗道具
+//    其他消耗品
     public static final DeferredItem<Item> WHITE_KEY =ITEMS.registerSimpleItem("white_key",
         ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.WHITE_KEY).useCooldown(5.0F));
-
+    public static final DeferredItem<Item> OOZING_ROTTEN_FLESH =ITEMS.registerSimpleItem("oozing_rotten_flesh",
+            ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.OOZING_ROTTEN_FLESH)
+                    .component(DataComponents.FOOD,ModFoods.OOZING_ROTTEN_FLESH));
 
 //    材料
     public static final DeferredItem<Item> RAW_SILVER=ITEMS.registerSimpleItem("raw_silver");
@@ -112,6 +112,10 @@ public class ModItems {
             p -> new Item(p.humanoidArmor(ModArmorMaterials.SILVER, ArmorType.LEGGINGS)));
     public static final DeferredItem<Item> SILVER_BOOTS = ITEMS.registerItem("silver_boots",
             p ->new Item(p.humanoidArmor(ModArmorMaterials.SILVER, ArmorType.BOOTS)));
+
+//    刷怪蛋
+    public static final DeferredItem<Item> BLOODSUCKING_ZOMBIE_SPAWN_EGG=ITEMS.registerItem("bloodsucking_zombie_spawn_egg",
+        p->new SpawnEggItem(p.spawnEgg(ModEntities.BLOODSUCKING_ZOMBIE.get())));
 
 
 //圣遗物

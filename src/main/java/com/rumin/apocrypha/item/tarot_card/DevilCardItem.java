@@ -1,6 +1,6 @@
 package com.rumin.apocrypha.item.tarot_card;
 
-import com.rumin.apocrypha.entity.LoyalVex;
+import com.rumin.apocrypha.entity.MinionVex;
 import com.rumin.apocrypha.entity.ModEntities;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -23,7 +23,7 @@ public class DevilCardItem extends Item {
         if (!level.isClientSide()) {
             if (level instanceof ServerLevel serverLevel) {
                 for (int index = 0; index < 2; index++) {
-                    LoyalVex vex = ModEntities.LOYAL_VEX.get().create(serverLevel, EntitySpawnReason.MOB_SUMMONED);
+                    MinionVex vex = ModEntities.MINION_VEX.get().create(serverLevel, EntitySpawnReason.MOB_SUMMONED);
                     if (vex == null) continue;
                     double offset = index == 0 ? -0.8 : 0.8;
                     vex.snapTo(player.getX()+offset,player.getY()+2.8,player.getZ(),0.0F,0.0F);

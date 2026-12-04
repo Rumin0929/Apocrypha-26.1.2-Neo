@@ -1,11 +1,39 @@
 package com.rumin.apocrypha.entity;
 
+import com.mojang.logging.LogUtils;
+import com.rumin.apocrypha.Apocrypha;
+import com.rumin.apocrypha.effect.ApocryphaModEffects;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import org.slf4j.Logger;
 
+@EventBusSubscriber(modid = Apocrypha.MOD_ID)
 public class BloodsuckingZombie extends Zombie {
     public BloodsuckingZombie(EntityType<? extends Zombie> type, Level level) {
         super(type, level);
+    }
+
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    @SubscribeEvent
+    public static void bloodSuck(LivingDamageEvent.Post event){
+        if (!(event.getSource().getEntity() instanceof BloodsuckingZombie bloodsuckingZombie))return;
+
+        float healAmount;
+        if (!bloodsuckingZombie.hasEffect(ApocryphaModEffects.BLOODLUST)) {
+            healAmount =event.getHealthDamage();
+        }else {
+            healAmount = (float) (event.getHealthDamage()*1.5);
+        }
+        bloodsuckingZombie.heal(healAmount);
+        if (healAmount<=0)return;
+        bloodsuckingZombie.addEffect(new MobEffectInstance(ApocryphaModEffects.BLOODLUST,100,0));
+        bloodsuckingZombie.playSound(SoundEvents.WITHER_AMBIENT,0.5F,0.5F);
     }
 }

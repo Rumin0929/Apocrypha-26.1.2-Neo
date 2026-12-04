@@ -36,6 +36,6 @@ public class ApocryphaClient {
     @SubscribeEvent
     static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event){
         event.registerEntityRenderer(ModEntities.BLOODSUCKING_ZOMBIE.get(), BloodsuckingZombieRenderer::new);
-        event.registerEntityRenderer(ModEntities.LOYAL_VEX.get(), VexRenderer::new);
+        event.registerEntityRenderer(ModEntities.MINION_VEX.get(), VexRenderer::new);
     }
 }

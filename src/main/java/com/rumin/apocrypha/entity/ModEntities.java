@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.monster.zombie.Zombie;
@@ -20,35 +21,32 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 @EventBusSubscriber(modid = Apocrypha.MOD_ID)
 public class ModEntities {
-    public static final DeferredRegister<EntityType<?>> ENTITIES=
-            DeferredRegister.create(Registries.ENTITY_TYPE,Apocrypha.MOD_ID);
+    public static final DeferredRegister<EntityType<?>> ENTITIES =
+            DeferredRegister.create(Registries.ENTITY_TYPE, Apocrypha.MOD_ID);
 
-    public static final DeferredHolder<EntityType<?>,EntityType<BloodsuckingZombie>> BLOODSUCKING_ZOMBIE=
-            ENTITIES.register("bloodsucking_zombie",id->EntityType.Builder
+    public static final DeferredHolder<EntityType<?>, EntityType<BloodsuckingZombie>> BLOODSUCKING_ZOMBIE =
+            ENTITIES.register("bloodsucking_zombie", id -> EntityType.Builder
                     .of(BloodsuckingZombie::new, MobCategory.MONSTER)
-                    .sized(0.6F,1.95F)
-                    .build(ResourceKey.create(Registries.ENTITY_TYPE,id)));
-    public static final DeferredHolder<EntityType<?>,EntityType<LoyalVex>> LOYAL_VEX=
-            ENTITIES.register("loyal_vex",id->EntityType.Builder
-                    .of(LoyalVex::new,MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
+    public static final DeferredHolder<EntityType<?>, EntityType<MinionVex>> MINION_VEX =
+            ENTITIES.register("minion_vex", id -> EntityType.Builder
+                    .of(MinionVex::new, MobCategory.MONSTER)
                     .fireImmune()
-                    .sized(0.4F,0.8F)
-                    .build(ResourceKey.create(Registries.ENTITY_TYPE,id)));
+                    .sized(0.4F, 0.8F)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
 
 
-
-
-
-
-
-    public static void register(IEventBus bus){
+    public static void register(IEventBus bus) {
         ENTITIES.register(bus);
     }
 
     @SubscribeEvent
-    public static void attributes(EntityAttributeCreationEvent event){
-        event.put(BLOODSUCKING_ZOMBIE.get(), Zombie.createAttributes().build());
-        event.put(LOYAL_VEX.get(), Vex.createAttributes().build());
+    public static void attributes(EntityAttributeCreationEvent event) {
+        event.put(BLOODSUCKING_ZOMBIE.get(), Zombie.createAttributes()
+                .add(Attributes.ATTACK_DAMAGE, 4)
+                .build());
+        event.put(MINION_VEX.get(), Vex.createAttributes().build());
     }
 
     @SubscribeEvent

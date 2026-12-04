@@ -27,6 +27,7 @@
   "item.apocrypha.tarot.card_sun": "The Sun (Reversed)",
 
   "item.apocrypha.white_key": "White Key",
+  "item.apocrypha.oozing_rotten_flesh": "Blood-Oozing Rotten Flesh",
 
   "item.apocrypha.wafer": "The Wafer",
   "item.apocrypha.eternal_heart": "Heart of Eternity",
@@ -45,11 +46,11 @@
   "item.apocrypha.silver_leggings": "Silver Leggings",
   "item.apocrypha.silver_boots": "Silver Boots",
 
-
-
   "item.apocrypha.emerald_shard": "Emerald Shard",
   "item.apocrypha.raw_silver": "Raw Silver",
   "item.apocrypha.silver_ingot": "Silver Ingot",
+
+  "item.apocrypha.bloodsucking_zombie_spawn_egg": "Bloodsucking Zombie Spawn Egg",
 
   "block.apocrypha.silver_block": "Block of Silver",
   "block.apocrypha.silver_ore": "Silver Ore",
@@ -64,6 +65,9 @@
   "effect.apocrypha.divine_aegis": "Divine Aegis",
   "effect.apocrypha.temperance": "Temperance",
   "effect.apocrypha.hanged_man": "The Hanged Man",
+  "effect.apocrypha.bloodlust": "Bloodlust",
+
+  "entity.apocrypha.bloodsucking_zombie": "Bloodsucking Zombie",
 
   "enchantment.apocrypha.fool_upright": "The Fool",
 

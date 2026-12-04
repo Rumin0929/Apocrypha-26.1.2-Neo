@@ -27,6 +27,7 @@
   "item.apocrypha.tarot.card_sun": "倒·太阳卡",
 
   "item.apocrypha.white_key": "白键",
+  "item.apocrypha.oozing_rotten_flesh": "渗血腐肉",
 
   "item.apocrypha.wafer":"圣饼",
   "item.apocrypha.eternal_heart": "永恒之心",
@@ -51,6 +52,8 @@
   "item.apocrypha.raw_silver": "粗银",
   "item.apocrypha.silver_ingot":"银锭",
 
+  "item.apocrypha.bloodsucking_zombie_spawn_egg": "吸血僵尸刷怪蛋",
+
 
   "block.apocrypha.silver_block":"银块",
   "block.apocrypha.silver_ore":"银矿石",
@@ -64,6 +67,9 @@
   "effect.apocrypha.divine_aegis": "神圣庇护",
   "effect.apocrypha.temperance":"节制",
   "effect.apocrypha.hanged_man": "倒吊人",
+  "effect.apocrypha.bloodlust": "嗜血",
+
+  "entity.apocrypha.bloodsucking_zombie": "吸血僵尸",
 
   "enchantment.apocrypha.fool_upright": "愚者",
 

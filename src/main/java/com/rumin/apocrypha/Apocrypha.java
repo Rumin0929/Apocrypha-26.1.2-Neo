@@ -41,7 +41,9 @@ public class Apocrypha {
         modEventBus.addListener(this::addCreative3);
         modEventBus.addListener(this::addCreative8);
         modEventBus.addListener(this::addCreative9);
+        modEventBus.addListener(this::addCreative10);
         modEventBus.addListener(this::addCreative11);
+        modEventBus.addListener(this::addCreative12);
 
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
@@ -112,12 +114,26 @@ public class Apocrypha {
         }
     }
 
+//    食物与饮品
+    public void addCreative10(BuildCreativeModeTabContentsEvent event){
+        if (event.getTabKey()==CreativeModeTabs.FOOD_AND_DRINKS){
+            event.accept(ModItems.OOZING_ROTTEN_FLESH);
+        }
+    }
+
 //    原材料
     public void addCreative11(BuildCreativeModeTabContentsEvent event){
         if (event.getTabKey()==CreativeModeTabs.INGREDIENTS){
             event.accept(ModItems.EMERALD_SHARD);
             event.accept(ModItems.RAW_SILVER);
             event.accept(ModItems.SILVER_INGOT);
+        }
+    }
+
+//    刷怪蛋
+    public void addCreative12(BuildCreativeModeTabContentsEvent event){
+        if (event.getTabKey()==CreativeModeTabs.SPAWN_EGGS){
+            event.accept(ModItems.BLOODSUCKING_ZOMBIE_SPAWN_EGG);
         }
     }
 

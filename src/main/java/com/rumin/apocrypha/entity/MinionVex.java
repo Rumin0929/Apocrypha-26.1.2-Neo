@@ -19,8 +19,8 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import javax.annotation.Nullable;
 
 @EventBusSubscriber(modid = Apocrypha.MOD_ID)
-public class LoyalVex extends Vex {
-    public LoyalVex(EntityType<? extends Vex> type, Level level) {
+public class MinionVex extends Vex {
+    public MinionVex(EntityType<? extends Vex> type, Level level) {
         super(type, level);
     }
 
@@ -91,11 +91,10 @@ public class LoyalVex extends Vex {
 
     @SubscribeEvent
     public static void onDamage(LivingIncomingDamageEvent event) {
-        if (!(event.getEntity() instanceof LoyalVex loyalVex)) return;
+        if (!(event.getEntity() instanceof MinionVex minionVex)) return;
         if (event.getSource().is(DamageTypes.STARVE)) return;
-        if (loyalVex.getRandom().nextFloat() <= 0.6F) {
+        if (minionVex.getRandom().nextFloat() <= 0.6F) {
             event.setCanceled(true);
-            loyalVex.addEffect(new MobEffectInstance(ApocryphaModEffects.INVULNERABILITY,20,0));
         }
     }
 

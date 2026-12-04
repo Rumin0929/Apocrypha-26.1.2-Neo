@@ -99,6 +99,13 @@ public class ModConsumables {
                     )
             ).build();
 
+    public static final Consumable OOZING_ROTTEN_FLESH=ModConsumables.defaultFood()
+            .onConsume(
+                    new ApplyStatusEffectsConsumeEffect(
+                            new MobEffectInstance(MobEffects.HUNGER,600,0),0.8F
+                    )
+            ).build();
+
 
     public static final Consumable WAFER=ModConsumables.defaultRelic()
         .onConsume(
@@ -120,6 +127,10 @@ public class ModConsumables {
 
     public static Consumable.Builder defaultRelic() {
         return Consumable.builder().consumeSeconds(0F).animation(ItemUseAnimation.NONE).sound(SoundEvents.TRIDENT_THUNDER).hasConsumeParticles(false);
+    }
+
+    public static Consumable.Builder defaultFood() {
+        return Consumable.builder().consumeSeconds(1.6F).animation(ItemUseAnimation.EAT).sound(SoundEvents.GENERIC_EAT).hasConsumeParticles(true);
     }
 
 }
