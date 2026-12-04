@@ -44,7 +44,8 @@ public class ModItems {
             WheelOfFortuneCardItem::new,
             props->props.component(DataComponents.CONSUMABLE,ModConsumables.WHEEL_OF_FORTUNE_CARD).useCooldown(60.0F));
     public static final DeferredItem<Item> JUSTICE_CARD=ITEMS.registerSimpleItem("tarot/justice_card");
-    public static final DeferredItem<Item> HANGED_MAN_CARD=ITEMS.registerSimpleItem("tarot/hanged_man_card");
+    public static final DeferredItem<Item> HANGED_MAN_CARD=ITEMS.registerSimpleItem("tarot/hanged_man_card",
+            ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.HANGED_MAN_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> DEATH_CARD=ITEMS.registerItem("tarot/death_card",
             DeathCardItem::new,
     props->props.component(DataComponents.CONSUMABLE,ModConsumables.DEATH_CARD).useCooldown(5.0F));

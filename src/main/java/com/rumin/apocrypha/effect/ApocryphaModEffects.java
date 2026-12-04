@@ -46,6 +46,14 @@ public class ApocryphaModEffects {
             EFFECTS.register("divine_aegis",()->new DivineAegisEffect(MobEffectCategory.BENEFICIAL,6933444));
     public static final DeferredHolder<MobEffect,MobEffect> TEMPERANCE=
             EFFECTS.register("temperance",()->new TemperanceEffect(MobEffectCategory.NEUTRAL,10729632));
+    public static final DeferredHolder<MobEffect,MobEffect> HANGED_MAN=
+            EFFECTS.register("hanged_man",()->new MobEffect(MobEffectCategory.NEUTRAL,11111625){
+                {
+                    addAttributeModifier(Attributes.GRAVITY,
+                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID,"effect.antigravity"),
+                            -0.08,AttributeModifier.Operation.ADD_VALUE);
+                }
+            });
 
 
 //  圣遗物

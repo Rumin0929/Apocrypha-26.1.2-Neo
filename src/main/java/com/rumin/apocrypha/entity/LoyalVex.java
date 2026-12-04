@@ -2,10 +2,6 @@ package com.rumin.apocrypha.entity;
 
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.effect.ApocryphaModEffects;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityReference;
@@ -18,12 +14,9 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 
 import javax.annotation.Nullable;
-import java.util.Random;
 
 @EventBusSubscriber(modid = Apocrypha.MOD_ID)
 public class LoyalVex extends Vex {
@@ -105,4 +98,5 @@ public class LoyalVex extends Vex {
             loyalVex.addEffect(new MobEffectInstance(ApocryphaModEffects.INVULNERABILITY,20,0));
         }
     }
+
 }

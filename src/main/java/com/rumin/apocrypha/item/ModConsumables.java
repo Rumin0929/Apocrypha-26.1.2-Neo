@@ -60,6 +60,13 @@ public class ModConsumables {
                     )
             ).build();
 
+    public static final Consumable HANGED_MAN_CARD = ModConsumables.defaultTarot()
+            .onConsume(
+                    new ApplyStatusEffectsConsumeEffect(
+                            new MobEffectInstance(ApocryphaModEffects.HANGED_MAN,60*20,0)
+                    )
+            ).build();
+
     public static final Consumable DEATH_CARD=ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(

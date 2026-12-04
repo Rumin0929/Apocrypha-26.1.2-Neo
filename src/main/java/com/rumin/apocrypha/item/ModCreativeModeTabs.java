@@ -1,7 +1,6 @@
 package com.rumin.apocrypha.item;
 
 import com.rumin.apocrypha.Apocrypha;
-import com.rumin.apocrypha.block.ModBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -34,7 +33,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.HERMIT_CARD);
                         output.accept(ModItems.WHEEL_OF_FORTUNE_CARD);
 //                        output.accept(ModItems.JUSTICE_CARD);
-//                        output.accept(ModItems.HANGED_MAN_CARD);
+                        output.accept(ModItems.HANGED_MAN_CARD);
                         output.accept(ModItems.DEATH_CARD);
                         output.accept(ModItems.TEMPERANCE_CARD);
                         output.accept(ModItems.DEVIL_CARD);

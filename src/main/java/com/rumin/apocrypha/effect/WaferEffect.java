@@ -3,7 +3,6 @@ package com.rumin.apocrypha.effect;
 import com.rumin.apocrypha.sounds.ModSoundEvents;
 import com.rumin.apocrypha.tag.ModDamageTypeTags;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffect;
