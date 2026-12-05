@@ -19,42 +19,44 @@ public class ContainerLootPreviewer {
     private ContainerLootPreviewer() {
     }
 
-    public static void previewLoot(ServerPlayer serverPlayer, RandomizableContainer randomizableContainer) {
+    public static SimpleContainer previewLoot(ServerPlayer serverPlayer, RandomizableContainer randomizableContainer) {
         ServerLevel serverLevel = (ServerLevel) serverPlayer.level();
         ResourceKey<LootTable> lootTableKey = randomizableContainer.getLootTable();
-        if (lootTableKey == null) {
-            serverPlayer.sendSystemMessage(Component.literal("这个箱子已经开过了").withStyle(ChatFormatting.GRAY));
-        } else {
-            LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(lootTableKey);
-            LootParams lootParams = new LootParams.Builder(serverLevel)
-                    .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(randomizableContainer.getBlockPos()))
-                    .withParameter(LootContextParams.THIS_ENTITY, serverPlayer)
-                    .withLuck(serverPlayer.getLuck())
-                    .create(LootContextParamSets.CHEST);
+        if (lootTableKey == null) return null;
 
-            SimpleContainer previewContainer = new SimpleContainer(randomizableContainer.getContainerSize());
-            lootTable.fill(previewContainer, lootParams, randomizableContainer.getLootTableSeed());
-            MutableComponent message = Component.literal("【洞察】").withStyle(ChatFormatting.AQUA);
+        LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(lootTableKey);
+        LootParams lootParams = new LootParams.Builder(serverLevel)
+                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(randomizableContainer.getBlockPos()))
+                .withParameter(LootContextParams.THIS_ENTITY, serverPlayer)
+                .withLuck(serverPlayer.getLuck())
+                .create(LootContextParamSets.CHEST);
 
-            boolean foundAnyItem = false;
-            for (int slotIndex = 0; slotIndex < randomizableContainer.getContainerSize(); slotIndex++) {
-                ItemStack itemStack = previewContainer.getItem(slotIndex);
-                if (itemStack.isEmpty()) {
-                    continue;
-                }
-                if (foundAnyItem) {
-                    message.append(Component.literal("、"));
-                }
-                message.append(itemStack.getHoverName())
-                        .append(Component.literal("x" + itemStack.getCount()));
-                foundAnyItem = true;
+        SimpleContainer previewContainer = new SimpleContainer(randomizableContainer.getContainerSize());
+        lootTable.fill(previewContainer, lootParams, randomizableContainer.getLootTableSeed());
+        return previewContainer;
+    }
+
+    public static void sendLoot(ServerPlayer serverPlayer,SimpleContainer previewContainer) {
+        MutableComponent message = Component.literal("【洞察】").withStyle(ChatFormatting.AQUA);
+
+        boolean foundAnyItem = false;
+        for (int slotIndex = 0; slotIndex < previewContainer.getContainerSize(); slotIndex++) {
+            ItemStack itemStack = previewContainer.getItem(slotIndex);
+            if (itemStack.isEmpty()) {
+                continue;
             }
-
-            if (!foundAnyItem) {
-                message.append(Component.literal("空箱子"));
+            if (foundAnyItem) {
+                message.append(Component.literal("、"));
             }
-
-            serverPlayer.sendSystemMessage(message);
+            message.append(itemStack.getHoverName())
+                    .append(Component.literal("x" + itemStack.getCount()));
+            foundAnyItem = true;
         }
+
+        if (!foundAnyItem) {
+            message.append(Component.literal("空箱子"));
+        }
+
+        serverPlayer.sendSystemMessage(message);
     }
 }

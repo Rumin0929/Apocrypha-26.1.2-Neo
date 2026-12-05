@@ -24,13 +24,14 @@ public class StarCardItem extends Item {
 
         if (!level.isClientSide()){
             if (player instanceof ServerPlayer serverPlayer){
-                RandomizableContainer randomizableContainer=LookedAtContainerFinder.findLoot(serverPlayer);
-                if (randomizableContainer==null){
+                RandomizableContainer targetContainer =LookedAtContainerFinder.findContainer(serverPlayer);
+                if (targetContainer ==null){
                     serverPlayer.sendSystemMessage(Component.literal("面前没有宝箱").withStyle(ChatFormatting.GRAY));
-                }
-                ContainerLootReroller.rerollLoot(serverPlayer,randomizableContainer);
-                if (randomizableContainer.getLootTable()!=null){
-                    level.playSound(null,player.getX(),player.getY(),player.getZ(), SoundEvents.RESPAWN_ANCHOR_SET_SPAWN, SoundSource.PLAYERS,1.0F,1.0F);
+                }else {
+                    ContainerLootReroller.rerollLoot(serverPlayer, targetContainer);
+                    if (targetContainer.getLootTable() != null) {
+                        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.RESPAWN_ANCHOR_SET_SPAWN, SoundSource.PLAYERS, 1.0F, 1.0F);
+                    }
                 }
             }
         }

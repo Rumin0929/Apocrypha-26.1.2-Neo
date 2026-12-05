@@ -14,7 +14,7 @@ public class LookedAtContainerFinder {
     private LookedAtContainerFinder() {
     }
 
-    public static RandomizableContainer findLoot(ServerPlayer serverPlayer){
+    public static RandomizableContainer findContainer(ServerPlayer serverPlayer){
         ServerLevel serverLevel = (ServerLevel) serverPlayer.level();
         ChunkPos chunkPosition = serverPlayer.chunkPosition();
         List<BlockEntity> nearbyBlockEntities = new ArrayList<>();

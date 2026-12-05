@@ -30,6 +30,7 @@
         {"type": "minecraft:item","name": "apocrypha:tarot/hierophant_card","weight": 10},
         {"type": "minecraft:item","name": "apocrypha:tarot/high_priestess_card","weight": 10},
         {"type": "minecraft:item","name": "apocrypha:tarot/hermit_card","weight": 6},
+        {"type": "minecraft:item","name": "apocrypha:white_key","weight": 8},
         {"type": "minecraft:item","name": "minecraft:golden_apple","weight": 4},
         {"type": "minecraft:empty","weight": 6,"quality": -1}
       ]
@@ -50,12 +51,12 @@
       "rolls": 1,
       "bonus_rolls": 1,
       "conditions":[
-        {"condition":"minecraft:random_chance","chance": 0.01 }
+        {"condition":"minecraft:random_chance","chance": 0.1 }
       ],
       "entries": [
         {"type": "minecraft:item","name": "apocrypha:wafer","weight": 1},
         {"type": "minecraft:item","name": "apocrypha:eternal_heart","weight": 100},
-        {"type": "minecraft:empty","weight": 99}
+        {"type": "minecraft:empty","weight": 99,"quality": -1}
       ]
     }
   ],
