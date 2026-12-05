@@ -31,17 +31,17 @@ public class ContainerLootPreviewer {
                 .withLuck(serverPlayer.getLuck())
                 .create(LootContextParamSets.CHEST);
 
-        SimpleContainer previewContainer = new SimpleContainer(randomizableContainer.getContainerSize());
-        lootTable.fill(previewContainer, lootParams, randomizableContainer.getLootTableSeed());
-        return previewContainer;
+        SimpleContainer temporaryContainer = new SimpleContainer(randomizableContainer.getContainerSize());
+        lootTable.fill(temporaryContainer, lootParams, randomizableContainer.getLootTableSeed());
+        return temporaryContainer;
     }
 
-    public static void sendLoot(ServerPlayer serverPlayer,SimpleContainer previewContainer) {
+    public static void sendLoot(ServerPlayer serverPlayer,SimpleContainer temporaryContainer) {
         MutableComponent message = Component.literal("【洞察】").withStyle(ChatFormatting.AQUA);
 
         boolean foundAnyItem = false;
-        for (int slotIndex = 0; slotIndex < previewContainer.getContainerSize(); slotIndex++) {
-            ItemStack itemStack = previewContainer.getItem(slotIndex);
+        for (int slotIndex = 0; slotIndex < temporaryContainer.getContainerSize(); slotIndex++) {
+            ItemStack itemStack = temporaryContainer.getItem(slotIndex);
             if (itemStack.isEmpty()) {
                 continue;
             }

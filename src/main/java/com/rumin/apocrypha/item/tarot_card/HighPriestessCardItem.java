@@ -24,11 +24,11 @@ public class HighPriestessCardItem extends Item {
         if (!level.isClientSide()) {
             if ((player instanceof ServerPlayer serverPlayer)) {
                 RandomizableContainer targetContainer = LookedAtContainerFinder.findContainer(serverPlayer);
-                SimpleContainer previewContainer = ContainerLootPreviewer.previewLoot(serverPlayer, targetContainer);
-                if (previewContainer==null){
+                SimpleContainer temporaryContainer = ContainerLootPreviewer.previewLoot(serverPlayer, targetContainer);
+                if (temporaryContainer ==null){
                     serverPlayer.sendSystemMessage(Component.literal("这个箱子已经开过了").withStyle(ChatFormatting.GRAY));
                 }else {
-                    ContainerLootPreviewer.sendLoot(serverPlayer,previewContainer);
+                    ContainerLootPreviewer.sendLoot(serverPlayer, temporaryContainer);
                 }
 
             }

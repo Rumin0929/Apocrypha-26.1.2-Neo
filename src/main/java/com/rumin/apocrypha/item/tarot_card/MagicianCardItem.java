@@ -1,6 +1,6 @@
 package com.rumin.apocrypha.item.tarot_card;
 
-import com.rumin.apocrypha.util.MobTransmutation;
+import com.rumin.apocrypha.util.MobTransmuter;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -20,7 +20,7 @@ public class MagicianCardItem extends Item {
 
         if (!level.isClientSide()){
             if (player instanceof ServerPlayer serverPlayer){
-                MobTransmutation.transmuteAround(serverPlayer,12);
+                MobTransmuter.transmuteAround(serverPlayer,12);
                 level.playSound(null,player.getX(),player.getY(),player.getZ(), SoundEvents.EVOKER_PREPARE_WOLOLO, SoundSource.PLAYERS,1.0F,1.0F);
             }
         }

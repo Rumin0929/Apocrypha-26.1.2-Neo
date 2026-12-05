@@ -15,8 +15,8 @@ import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
-public final class MobTransmutation {
-    private MobTransmutation() {
+public final class MobTransmuter {
+    private MobTransmuter() {
     }
 
     private record Rule(Predicate<Mob> matcher, Consumer<Mob> action){

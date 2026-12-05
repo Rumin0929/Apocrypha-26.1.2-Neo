@@ -11,8 +11,8 @@ public class ContainerLootReroller {
     private ContainerLootReroller() {
     }
 
-    public static void rerollLoot(ServerPlayer serverPlayer, RandomizableContainer randomizableContainer){
-        if (randomizableContainer.getLootTable()==null){
+    public static void rerollLoot(ServerPlayer serverPlayer, RandomizableContainer targetContainer){
+        if (targetContainer.getLootTable()==null){
             serverPlayer.sendSystemMessage(Component.literal("这个箱子已经开过了，不能重随").withStyle(ChatFormatting.GRAY));
             return;
         }
@@ -24,9 +24,9 @@ public class ContainerLootReroller {
             newSeed=serverLevel.getRandom().nextLong();
         }
 
-        randomizableContainer.setLootTableSeed(newSeed);
+        targetContainer.setLootTableSeed(newSeed);
 
-        if (randomizableContainer instanceof BlockEntity blockEntity){
+        if (targetContainer instanceof BlockEntity blockEntity){
             blockEntity.setChanged();
         }
 
