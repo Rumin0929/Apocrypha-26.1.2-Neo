@@ -64,7 +64,9 @@ public class ModItems {
     public static final DeferredItem<Item> SUN_CARD=ITEMS.registerItem("tarot/sun_card",
            SunCardItem::new,
            props->props.component(DataComponents.CONSUMABLE,ModConsumables.SUN_CARD).useCooldown(1.0F));
-    public static final DeferredItem<Item> JUDGEMENT_CARD=ITEMS.registerSimpleItem("tarot/judgement_card");
+    public static final DeferredItem<Item> JUDGEMENT_CARD=ITEMS.registerItem("tarot/judgement_card",
+            JudgementCardItem::new,
+            props->props.component(DataComponents.CONSUMABLE,ModConsumables.JUDGEMENT_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> WORLD_CARD=ITEMS.registerSimpleItem("tarot/world_card");
 
 //    逆位塔罗牌
@@ -82,6 +84,8 @@ public class ModItems {
 //    其他消耗品
     public static final DeferredItem<Item> WHITE_KEY =ITEMS.registerSimpleItem("white_key",
         ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.WHITE_KEY).useCooldown(5.0F));
+
+//    食物
     public static final DeferredItem<Item> OOZING_ROTTEN_FLESH =ITEMS.registerSimpleItem("oozing_rotten_flesh",
             ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.OOZING_ROTTEN_FLESH)
                     .component(DataComponents.FOOD,ModFoods.OOZING_ROTTEN_FLESH));

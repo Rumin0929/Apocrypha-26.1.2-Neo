@@ -13,6 +13,7 @@ import net.minecraft.world.item.consume_effects.ClearAllStatusEffectsConsumeEffe
 import java.util.List;
 
 public class ModConsumables {
+//    塔罗牌
     public static final Consumable FOOL_CARD = ModConsumables.defaultTarot()
             .onConsume(
                     new ClearAllStatusEffectsConsumeEffect()
@@ -21,22 +22,22 @@ public class ModConsumables {
     public static final Consumable MAGICIAN_CARD = ModConsumables.defaultTarot().build();
     public static final Consumable EMPRESS_CARD = ModConsumables.defaultTarot().build();
 
-    public static final Consumable HIGH_PRIESTESS_CARD =ModConsumables.defaultTarot()
+    public static final Consumable HIGH_PRIESTESS_CARD = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(ApocryphaModEffects.INSIGHT,180*20,0)
+                            new MobEffectInstance(ApocryphaModEffects.INSIGHT, 180 * 20, 0)
                     )
             ).build();
 
     public static final Consumable HIEROPHANT_CARD = ModConsumables.defaultTarot().build();
 
-    public static final Consumable CHARIOT_CARD=ModConsumables.defaultTarot()
+    public static final Consumable CHARIOT_CARD = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
                             List.of(
-                                    new MobEffectInstance(MobEffects.SPEED,2400,31),
-                                    new MobEffectInstance(MobEffects.JUMP_BOOST,2400,2),
-                                    new MobEffectInstance(ApocryphaModEffects.HEMOPHOBIA,2400,0)
+                                    new MobEffectInstance(MobEffects.SPEED, 2400, 31),
+                                    new MobEffectInstance(MobEffects.JUMP_BOOST, 2400, 2),
+                                    new MobEffectInstance(ApocryphaModEffects.HEMOPHOBIA, 2400, 0)
                             )
                     )
             ).build();
@@ -56,28 +57,28 @@ public class ModConsumables {
     public static final Consumable WHEEL_OF_FORTUNE_CARD = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(MobEffects.LUCK,1800*20,3)
+                            new MobEffectInstance(MobEffects.LUCK, 1800 * 20, 3)
                     )
             ).build();
 
     public static final Consumable HANGED_MAN_CARD = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(ApocryphaModEffects.HANGED_MAN,60*20,0)
+                            new MobEffectInstance(ApocryphaModEffects.HANGED_MAN, 60 * 20, 0)
                     )
             ).build();
 
-    public static final Consumable DEATH_CARD=ModConsumables.defaultTarot()
+    public static final Consumable DEATH_CARD = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(ApocryphaModEffects.GHOST,1200*20,0,false,true)
+                            new MobEffectInstance(ApocryphaModEffects.GHOST, 1200 * 20, 0, false, true)
                     )
             ).build();
 
     public static final Consumable TEMPERANCE_CARD = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(ApocryphaModEffects.TEMPERANCE,-1,0)
+                            new MobEffectInstance(ApocryphaModEffects.TEMPERANCE, -1, 0)
                     )
             ).build();
 
@@ -86,33 +87,38 @@ public class ModConsumables {
     public static final Consumable STAR_CARD = ModConsumables.defaultTarot().build();
     public static final Consumable MOON_CARD = ModConsumables.defaultTarot().build();
     public static final Consumable SUN_CARD = ModConsumables.defaultTarot().build();
+    public static final Consumable JUDGEMENT_CARD = ModConsumables.defaultTarot().build();
 
     public static final Consumable CARD_WHEEL_OF_FORTUNE_CARD = ModConsumables.defaultTarot().build();
     public static final Consumable CARD_MOON = ModConsumables.defaultTarot().build();
     public static final Consumable CARD_SUN = ModConsumables.defaultTarot().build();
 
-
-    public static final Consumable WHITE_KEY =ModConsumables.defaultTarot()
+//    其他消耗道具
+    public static final Consumable WHITE_KEY = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(ApocryphaModEffects.DIVINE_AEGIS,-1,0)
+                            new MobEffectInstance(ApocryphaModEffects.DIVINE_AEGIS, -1, 0)
                     )
             ).build();
 
-    public static final Consumable OOZING_ROTTEN_FLESH=ModConsumables.defaultFood()
+//    食物
+    public static final Consumable OOZING_ROTTEN_FLESH = ModConsumables.defaultFood()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(MobEffects.HUNGER,600,0),0.8F
+                            List.of(
+                                    new MobEffectInstance(MobEffects.HUNGER, 600, 0),
+                                    new MobEffectInstance(ApocryphaModEffects.BLOODLUST, 100, 0)
+                            ),0.8F
+                    )).build();
+
+
+//    圣遗物
+    public static final Consumable WAFER = ModConsumables.defaultRelic()
+            .onConsume(
+                    new ApplyStatusEffectsConsumeEffect(
+                            new MobEffectInstance(ApocryphaModEffects.WAFER, -1, 0, false, false, false)
                     )
             ).build();
-
-
-    public static final Consumable WAFER=ModConsumables.defaultRelic()
-        .onConsume(
-                new ApplyStatusEffectsConsumeEffect(
-                        new MobEffectInstance(ApocryphaModEffects.WAFER,-1,0,false,false,false)
-                )
-        ).build();
     public static final Consumable ETERNAL_HEART = ModConsumables.defaultRelic()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(

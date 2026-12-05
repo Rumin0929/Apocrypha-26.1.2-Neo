@@ -17,6 +17,11 @@ public class ModSoundEvents {
                     ()->SoundEvent.createVariableRangeEvent(
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID,"shield_broke")
                     ));
+    public static final DeferredHolder<SoundEvent,SoundEvent> FIRE_AND_BRIMSTONE=
+            SOUND_EVENTS.register("fire_and_brimstone",
+                    ()->SoundEvent.createVariableRangeEvent(
+                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID,"fire_and_brimstone")
+                    ));
 
 
 

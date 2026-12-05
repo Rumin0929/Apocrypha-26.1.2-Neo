@@ -41,7 +41,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.STAR_CARD);
                         output.accept(ModItems.MOON_CARD);
                         output.accept(ModItems.SUN_CARD);
-//                        output.accept(ModItems.JUDGEMENT_CARD);
+                        output.accept(ModItems.JUDGEMENT_CARD);
 //                        output.accept(ModItems.WORLD_CARD);
 
                         output.accept(ModItems.CARD_WHEEL_OF_FORTUNE);

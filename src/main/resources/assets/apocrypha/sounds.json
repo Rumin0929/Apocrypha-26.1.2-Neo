@@ -2,5 +2,9 @@
   "shield_broke":{
     "subtitle": "subtitles.apocrypha.shield_broke",
     "sounds": ["apocrypha:shield_broke"]
+  },
+  "fire_and_brimstone": {
+    "subtitle": "subtitles.apocrypha.fire_and_brimstone",
+    "sounds": ["apocrypha:fire_and_brimstone"]
   }
 }
