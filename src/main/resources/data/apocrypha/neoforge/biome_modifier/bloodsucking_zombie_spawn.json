@@ -2,6 +2,10 @@
   "type": "neoforge:add_spawns",
   "biomes": [
     "minecraft:bamboo_jungle",
+    "minecraft:beach",
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves",
+    "minecraft:meadow",
     "minecraft:birch_forest",
     "minecraft:dark_forest",
     "minecraft:forest",
@@ -13,10 +17,17 @@
     "minecraft:pale_garden",
     "minecraft:plains",
     "minecraft:sparse_jungle",
+    "minecraft:stony_peaks",
+    "minecraft:stony_shore",
+    "minecraft:windswept_forest",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:windswept_hills",
+    "minecraft:wooded_badlands",
     "minecraft:swamp",
-    "minecraft:taiga"
+    "minecraft:taiga",
+    "minecraft:river"
   ],
   "spawners": [
-    {"type": "apocrypha:bloodsucking_zombie", "weight": 40, "minCount": 1, "maxCount": 4}
+    {"type": "apocrypha:bloodsucking_zombie", "weight": 30, "minCount": 1, "maxCount": 4}
   ]
 }

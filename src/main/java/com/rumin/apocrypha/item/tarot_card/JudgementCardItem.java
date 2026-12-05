@@ -12,6 +12,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class JudgementCardItem extends Item {
@@ -24,28 +25,9 @@ public class JudgementCardItem extends Item {
 
         if (!level.isClientSide()) {
             ServerLevel serverLevel =(ServerLevel) level;
-            int count = player.getRandom().nextInt(4, 7);
-            List<Mob> mobs = level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(12));
-            int size = mobs.size();
-            if (size < count) {
-                count = size;
-            }
-            int index = 0;
-            for (Mob mob : mobs) {
-                index++;
-                if (index > size - count) {
-                    count--;
-                    BlockPos centerPosition = mob.blockPosition();
-                    RainFireAndBrimstone.rain(centerPosition,serverLevel);
-                    continue;
-                }
-                if (count == 0) continue;
-                if (mob.getRandom().nextBoolean()) {
-                    count--;
-                    BlockPos centerPosition = mob.blockPosition();
-                    RainFireAndBrimstone.rain(centerPosition,serverLevel);
-                    continue;
-                }
+            List<BlockPos> blockPosList =RainFireAndBrimstone.selectTarget(serverLevel,player);
+            for (BlockPos blockPos:blockPosList){
+                RainFireAndBrimstone.destroyTarget(blockPos,serverLevel,player);
             }
             level.playSound(null,player.getX(),player.getY(),player.getZ(), ModSoundEvents.FIRE_AND_BRIMSTONE, SoundSource.PLAYERS,1.0F,1.0F);
         }
