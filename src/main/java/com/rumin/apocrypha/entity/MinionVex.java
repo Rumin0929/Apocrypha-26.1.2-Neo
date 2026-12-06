@@ -26,6 +26,7 @@ public class MinionVex extends Vex {
 
     private static final int TARGET_CHECK_INTERVAL = 10;
     private static final int HOVER_ORIGIN_INTERVAL = 10;
+    private static final float EVASION_CHANCE = 0.6F;
 
     private @Nullable EntityReference<Player> summoner;
 
@@ -48,9 +49,9 @@ public class MinionVex extends Vex {
         LivingEntity ownerTarget = owner.getLastHurtMob();
 
         if (this.tickCount % HOVER_ORIGIN_INTERVAL == 0) {
-            if (ownerTarget!=null&&ownerTarget.isAlive()&&ownerTarget!=owner&&this.getTarget()==ownerTarget){
+            if (ownerTarget != null && ownerTarget.isAlive() && ownerTarget != owner && this.getTarget() == ownerTarget) {
                 this.setBoundOrigin(ownerTarget.blockPosition());
-            }else{
+            } else {
                 this.setBoundOrigin(owner.blockPosition());
             }
         }
@@ -93,7 +94,7 @@ public class MinionVex extends Vex {
     public static void onDamage(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof MinionVex minionVex)) return;
         if (event.getSource().is(DamageTypes.STARVE)) return;
-        if (minionVex.getRandom().nextFloat() <= 0.6F) {
+        if (minionVex.getRandom().nextFloat() < EVASION_CHANCE) {
             event.setCanceled(true);
         }
     }

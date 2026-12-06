@@ -27,7 +27,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.EMPRESS_CARD);
 //                        output.accept(ModItems.EMPEROR_CARD);
                         output.accept(ModItems.HIEROPHANT_CARD);
-//                        output.accept(ModItems.LOVERS_CARD);
+                        output.accept(ModItems.LOVERS_CARD);
                         output.accept(ModItems.CHARIOT_CARD);
                         output.accept(ModItems.STRENGTH_CARD);
                         output.accept(ModItems.HERMIT_CARD);

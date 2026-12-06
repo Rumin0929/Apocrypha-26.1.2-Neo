@@ -30,6 +30,7 @@ public class ModConsumables {
             ).build();
 
     public static final Consumable HIEROPHANT_CARD = ModConsumables.defaultTarot().build();
+    public static final Consumable LOVERS_CARD = ModConsumables.defaultTarot().build();
 
     public static final Consumable CHARIOT_CARD = ModConsumables.defaultTarot()
             .onConsume(

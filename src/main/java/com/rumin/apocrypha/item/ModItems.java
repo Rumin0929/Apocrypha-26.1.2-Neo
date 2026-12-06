@@ -30,7 +30,9 @@ public class ModItems {
     public static final DeferredItem<Item> HIEROPHANT_CARD=ITEMS.registerItem("tarot/hierophant_card",
             HierophantCardItem::new,
             props->props.component(DataComponents.CONSUMABLE, ModConsumables.HIEROPHANT_CARD).useCooldown(6.0F));
-    public static final DeferredItem<Item> LOVERS_CARD=ITEMS.registerSimpleItem("tarot/lovers_card");
+    public static final DeferredItem<Item> LOVERS_CARD=ITEMS.registerItem("tarot/lovers_card",
+            LoversCardItem::new,
+            props->props.component(DataComponents.CONSUMABLE,ModConsumables.LOVERS_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> CHARIOT_CARD=ITEMS.registerSimpleItem("tarot/chariot_card",
             ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.CHARIOT_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> STRENGTH_CARD=ITEMS.registerSimpleItem("tarot/strength_card",
