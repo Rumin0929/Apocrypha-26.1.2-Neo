@@ -5,133 +5,145 @@ import com.rumin.apocrypha.entity.ModEntities;
 import com.rumin.apocrypha.item.tarot_card.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.UseEffects;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Apocrypha.MOD_ID);
 
-//    正位塔罗牌
-    public static final DeferredItem<Item> FOOL_CARD=ITEMS.registerItem("tarot/fool_card",
+    //    正位塔罗牌
+    public static final DeferredItem<Item> FOOL_CARD = ITEMS.registerItem("tarot/fool_card",
             FoolCardItem::new,
-            props->props.component(DataComponents.CONSUMABLE,ModConsumables.FOOL_CARD).useCooldown(1.0F));
-    public static final DeferredItem<Item> MAGICIAN_CARD=ITEMS.registerItem("tarot/magician_card",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.FOOL_CARD).useCooldown(1.0F));
+    public static final DeferredItem<Item> MAGICIAN_CARD = ITEMS.registerItem("tarot/magician_card",
             MagicianCardItem::new,
-            props->props.component(DataComponents.CONSUMABLE,ModConsumables.MAGICIAN_CARD).useCooldown(1.0F));
-    public static final DeferredItem<Item> HIGH_PRIESTESS_CARD=ITEMS.registerItem("tarot/high_priestess_card",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.MAGICIAN_CARD).useCooldown(1.0F));
+    public static final DeferredItem<Item> HIGH_PRIESTESS_CARD = ITEMS.registerItem("tarot/high_priestess_card",
             HighPriestessCardItem::new,
-            props->props.component(DataComponents.CONSUMABLE,ModConsumables.HIGH_PRIESTESS_CARD).useCooldown(3.0F));
-    public static final DeferredItem<Item> EMPRESS_CARD=ITEMS.registerItem("tarot/empress_card",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.HIGH_PRIESTESS_CARD).useCooldown(3.0F));
+    public static final DeferredItem<Item> EMPRESS_CARD = ITEMS.registerItem("tarot/empress_card",
             EmpressCardItem::new,
-            props->props.component(DataComponents.CONSUMABLE,ModConsumables.EMPRESS_CARD).useCooldown(1.0F));
-    public static final DeferredItem<Item> EMPEROR_CARD=ITEMS.registerSimpleItem("tarot/emperor_card");
-    public static final DeferredItem<Item> HIEROPHANT_CARD=ITEMS.registerItem("tarot/hierophant_card",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.EMPRESS_CARD).useCooldown(1.0F));
+    public static final DeferredItem<Item> EMPEROR_CARD = ITEMS.registerSimpleItem("tarot/emperor_card");
+    public static final DeferredItem<Item> HIEROPHANT_CARD = ITEMS.registerItem("tarot/hierophant_card",
             HierophantCardItem::new,
-            props->props.component(DataComponents.CONSUMABLE, ModConsumables.HIEROPHANT_CARD).useCooldown(6.0F));
-    public static final DeferredItem<Item> LOVERS_CARD=ITEMS.registerItem("tarot/lovers_card",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.HIEROPHANT_CARD).useCooldown(6.0F));
+    public static final DeferredItem<Item> LOVERS_CARD = ITEMS.registerItem("tarot/lovers_card",
             LoversCardItem::new,
-            props->props.component(DataComponents.CONSUMABLE,ModConsumables.LOVERS_CARD).useCooldown(1.0F));
-    public static final DeferredItem<Item> CHARIOT_CARD=ITEMS.registerSimpleItem("tarot/chariot_card",
-            ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.CHARIOT_CARD).useCooldown(1.0F));
-    public static final DeferredItem<Item> STRENGTH_CARD=ITEMS.registerSimpleItem("tarot/strength_card",
-            ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.STRENGTH_CARD).useCooldown(1.0F));
-    public static final DeferredItem<Item> HERMIT_CARD=ITEMS.registerItem("tarot/hermit_card",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.LOVERS_CARD).useCooldown(1.0F));
+    public static final DeferredItem<Item> CHARIOT_CARD = ITEMS.registerSimpleItem("tarot/chariot_card",
+            () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.CHARIOT_CARD).useCooldown(1.0F));
+    public static final DeferredItem<Item> STRENGTH_CARD = ITEMS.registerSimpleItem("tarot/strength_card",
+            () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.STRENGTH_CARD).useCooldown(1.0F));
+    public static final DeferredItem<Item> HERMIT_CARD = ITEMS.registerItem("tarot/hermit_card",
             HermitCardItem::new,
-            props->props.component(DataComponents.CONSUMABLE,ModConsumables.HERMIT_CARD).useCooldown(5.0F));
-    public static final DeferredItem<Item> WHEEL_OF_FORTUNE_CARD=ITEMS.registerItem("tarot/wheel_of_fortune_card",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.HERMIT_CARD).useCooldown(5.0F));
+    public static final DeferredItem<Item> WHEEL_OF_FORTUNE_CARD = ITEMS.registerItem("tarot/wheel_of_fortune_card",
             WheelOfFortuneCardItem::new,
-            props->props.component(DataComponents.CONSUMABLE,ModConsumables.WHEEL_OF_FORTUNE_CARD).useCooldown(60.0F));
-    public static final DeferredItem<Item> JUSTICE_CARD=ITEMS.registerSimpleItem("tarot/justice_card");
-    public static final DeferredItem<Item> HANGED_MAN_CARD=ITEMS.registerSimpleItem("tarot/hanged_man_card",
-            ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.HANGED_MAN_CARD).useCooldown(1.0F));
-    public static final DeferredItem<Item> DEATH_CARD=ITEMS.registerItem("tarot/death_card",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.WHEEL_OF_FORTUNE_CARD).useCooldown(60.0F));
+    public static final DeferredItem<Item> JUSTICE_CARD = ITEMS.registerSimpleItem("tarot/justice_card");
+    public static final DeferredItem<Item> HANGED_MAN_CARD = ITEMS.registerSimpleItem("tarot/hanged_man_card",
+            () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.HANGED_MAN_CARD).useCooldown(1.0F));
+    public static final DeferredItem<Item> DEATH_CARD = ITEMS.registerItem("tarot/death_card",
             DeathCardItem::new,
-    props->props.component(DataComponents.CONSUMABLE,ModConsumables.DEATH_CARD).useCooldown(5.0F));
-    public static final DeferredItem<Item> TEMPERANCE_CARD=ITEMS.registerSimpleItem("tarot/temperance_card",
-            ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.TEMPERANCE_CARD).useCooldown(1.0F));
-    public static final DeferredItem<Item> DEVIL_CARD=ITEMS.registerItem("tarot/devil_card",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.DEATH_CARD).useCooldown(5.0F));
+    public static final DeferredItem<Item> TEMPERANCE_CARD = ITEMS.registerSimpleItem("tarot/temperance_card",
+            () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.TEMPERANCE_CARD).useCooldown(1.0F));
+    public static final DeferredItem<Item> DEVIL_CARD = ITEMS.registerItem("tarot/devil_card",
             DevilCardItem::new,
-            props->props.component(DataComponents.CONSUMABLE,ModConsumables.DEVIL_CARD).useCooldown(1.0F));
-    public static final DeferredItem<Item> TOWER_CARD=ITEMS.registerItem("tarot/tower_card",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.DEVIL_CARD).useCooldown(1.0F));
+    public static final DeferredItem<Item> TOWER_CARD = ITEMS.registerItem("tarot/tower_card",
             TowerCardItem::new,
-            props->props.component(DataComponents.CONSUMABLE,ModConsumables.TOWER_CARD).useCooldown(1.0F));
-    public static final DeferredItem<Item> STAR_CARD=ITEMS.registerItem("tarot/star_card",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TOWER_CARD).useCooldown(1.0F));
+    public static final DeferredItem<Item> STAR_CARD = ITEMS.registerItem("tarot/star_card",
             StarCardItem::new,
-            props->props.component(DataComponents.CONSUMABLE,ModConsumables.STAR_CARD).useCooldown(3.0F));
-    public static final DeferredItem<Item> MOON_CARD=ITEMS.registerItem("tarot/moon_card",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.STAR_CARD).useCooldown(3.0F));
+    public static final DeferredItem<Item> MOON_CARD = ITEMS.registerItem("tarot/moon_card",
             MoonCardItem::new,
-            props->props.component(DataComponents.CONSUMABLE,ModConsumables.MOON_CARD).useCooldown(1.0F));
-    public static final DeferredItem<Item> SUN_CARD=ITEMS.registerItem("tarot/sun_card",
-           SunCardItem::new,
-           props->props.component(DataComponents.CONSUMABLE,ModConsumables.SUN_CARD).useCooldown(1.0F));
-    public static final DeferredItem<Item> JUDGEMENT_CARD=ITEMS.registerItem("tarot/judgement_card",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.MOON_CARD).useCooldown(1.0F));
+    public static final DeferredItem<Item> SUN_CARD = ITEMS.registerItem("tarot/sun_card",
+            SunCardItem::new,
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.SUN_CARD).useCooldown(1.0F));
+    public static final DeferredItem<Item> JUDGEMENT_CARD = ITEMS.registerItem("tarot/judgement_card",
             JudgementCardItem::new,
-            props->props.component(DataComponents.CONSUMABLE,ModConsumables.JUDGEMENT_CARD).useCooldown(1.0F));
-    public static final DeferredItem<Item> WORLD_CARD=ITEMS.registerSimpleItem("tarot/world_card");
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.JUDGEMENT_CARD).useCooldown(1.0F));
+    public static final DeferredItem<Item> WORLD_CARD = ITEMS.registerSimpleItem("tarot/world_card");
 
-//    逆位塔罗牌
-    public static final DeferredItem<Item> CARD_WHEEL_OF_FORTUNE=ITEMS.registerItem("tarot/card_wheel_of_fortune",
-        CardWheelOfFortuneItem::new,
-        props->props.component(DataComponents.CONSUMABLE,ModConsumables.CARD_WHEEL_OF_FORTUNE_CARD).useCooldown(60.0F));
-    public static final DeferredItem<Item> CARD_MOON=ITEMS.registerItem("tarot/card_moon",
-        CardMoonItem::new,
-        props->props.component(DataComponents.CONSUMABLE,ModConsumables.CARD_MOON).useCooldown(1.0F));
-    public static final DeferredItem<Item> CARD_SUN=ITEMS.registerItem("tarot/card_sun",
-           CardSunItem::new,
-            props->props.component(DataComponents.CONSUMABLE,ModConsumables.CARD_SUN).useCooldown(1.0F));
+    //    逆位塔罗牌
+    public static final DeferredItem<Item> CARD_WHEEL_OF_FORTUNE = ITEMS.registerItem("tarot/card_wheel_of_fortune",
+            CardWheelOfFortuneItem::new,
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.CARD_WHEEL_OF_FORTUNE_CARD).useCooldown(60.0F));
+    public static final DeferredItem<Item> CARD_MOON = ITEMS.registerItem("tarot/card_moon",
+            CardMoonItem::new,
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.CARD_MOON).useCooldown(1.0F));
+    public static final DeferredItem<Item> CARD_SUN = ITEMS.registerItem("tarot/card_sun",
+            CardSunItem::new,
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.CARD_SUN).useCooldown(1.0F));
 
 
-//    其他消耗品
-    public static final DeferredItem<Item> WHITE_KEY =ITEMS.registerSimpleItem("white_key",
-        ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.WHITE_KEY).useCooldown(5.0F));
+    //    其他消耗品
+    public static final DeferredItem<Item> WHITE_KEY = ITEMS.registerSimpleItem("white_key",
+            () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.WHITE_KEY).useCooldown(5.0F));
 
-//    食物
-    public static final DeferredItem<Item> OOZING_ROTTEN_FLESH =ITEMS.registerSimpleItem("oozing_rotten_flesh",
-            ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.OOZING_ROTTEN_FLESH)
-                    .component(DataComponents.FOOD,ModFoods.OOZING_ROTTEN_FLESH));
+    //    食物
+    public static final DeferredItem<Item> OOZING_ROTTEN_FLESH = ITEMS.registerSimpleItem("oozing_rotten_flesh",
+            () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.OOZING_ROTTEN_FLESH)
+                    .component(DataComponents.FOOD, ModFoods.OOZING_ROTTEN_FLESH));
 
-//    材料
-    public static final DeferredItem<Item> RAW_SILVER=ITEMS.registerSimpleItem("raw_silver");
-    public static final DeferredItem<Item> SILVER_INGOT=ITEMS.registerSimpleItem("silver_ingot");
-    public static final DeferredItem<Item> EMERALD_SHARD=ITEMS.registerSimpleItem("emerald_shard");
+    //    材料
+    public static final DeferredItem<Item> RAW_SILVER = ITEMS.registerSimpleItem("raw_silver");
+    public static final DeferredItem<Item> SILVER_INGOT = ITEMS.registerSimpleItem("silver_ingot");
+    public static final DeferredItem<Item> EMERALD_SHARD = ITEMS.registerSimpleItem("emerald_shard");
 
-//    工具
-    public static final DeferredItem<Item> SILVER_SWORD=ITEMS.registerItem("silver_sword",
-        p-> new Item(p.sword(ModToolMaterials.SILVER,3.0F,-2.4F)));
-    public static final DeferredItem<Item> SILVER_PICKAXE=ITEMS.registerItem("silver_pickaxe",
-            p->new Item(p.pickaxe(ModToolMaterials.SILVER,1.0F,-2.8F)));
-    public static final DeferredItem<Item> SILVER_SHOVEL =ITEMS.registerItem("silver_shovel",
-            p->new ShovelItem(ModToolMaterials.SILVER,1.5F,-3.0F,p));
-    public static final DeferredItem<Item> SILVER_AXE=ITEMS.registerItem("silver_axe",
-            p->new AxeItem(ModToolMaterials.SILVER,6.0F,-3.1F,p));
-    public static final DeferredItem<Item> SILVER_HOE=ITEMS.registerItem("silver_hoe",
-            p->new HoeItem(ModToolMaterials.SILVER,-2.0F,-1.0F,p));
+    //    工具
+    public static final DeferredItem<Item> SILVER_SWORD = ITEMS.registerItem("silver_sword",
+            p -> new Item(p.sword(ModToolMaterials.SILVER, 3.0F, -2.4F)));
+    public static final DeferredItem<Item> SILVER_PICKAXE = ITEMS.registerItem("silver_pickaxe",
+            p -> new Item(p.pickaxe(ModToolMaterials.SILVER, 1.0F, -2.8F)));
+    public static final DeferredItem<Item> SILVER_SHOVEL = ITEMS.registerItem("silver_shovel",
+            p -> new ShovelItem(ModToolMaterials.SILVER, 1.5F, -3.0F, p));
+    public static final DeferredItem<Item> SILVER_AXE = ITEMS.registerItem("silver_axe",
+            p -> new AxeItem(ModToolMaterials.SILVER, 6.0F, -3.1F, p));
+    public static final DeferredItem<Item> SILVER_HOE = ITEMS.registerItem("silver_hoe",
+            p -> new HoeItem(ModToolMaterials.SILVER, -2.0F, -1.0F, p));
 
-//    盔甲
+    //    盔甲
     public static final DeferredItem<Item> SILVER_HELMET = ITEMS.registerItem("silver_helmet",
-        p -> new Item(p.humanoidArmor(ModArmorMaterials.SILVER, ArmorType.HELMET)));
+            p -> new Item(p.humanoidArmor(ModArmorMaterials.SILVER, ArmorType.HELMET)));
     public static final DeferredItem<Item> SILVER_CHESTPLATE = ITEMS.registerItem("silver_chestplate",
             p -> new Item(p.humanoidArmor(ModArmorMaterials.SILVER, ArmorType.CHESTPLATE)));
     public static final DeferredItem<Item> SILVER_LEGGINGS = ITEMS.registerItem("silver_leggings",
             p -> new Item(p.humanoidArmor(ModArmorMaterials.SILVER, ArmorType.LEGGINGS)));
     public static final DeferredItem<Item> SILVER_BOOTS = ITEMS.registerItem("silver_boots",
-            p ->new Item(p.humanoidArmor(ModArmorMaterials.SILVER, ArmorType.BOOTS)));
+            p -> new Item(p.humanoidArmor(ModArmorMaterials.SILVER, ArmorType.BOOTS)));
 
-//    刷怪蛋
-    public static final DeferredItem<Item> BLOODSUCKING_ZOMBIE_SPAWN_EGG=ITEMS.registerItem("bloodsucking_zombie_spawn_egg",
-        p->new SpawnEggItem(p.spawnEgg(ModEntities.BLOODSUCKING_ZOMBIE.get())));
+    //    刷怪蛋
+    public static final DeferredItem<Item> BLOODSUCKING_ZOMBIE_SPAWN_EGG = ITEMS.registerItem("bloodsucking_zombie_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.BLOODSUCKING_ZOMBIE.get())));
 
 
-//圣遗物
-    public static final DeferredItem<Item> WAFER=ITEMS.registerSimpleItem("wafer",
-            ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.WAFER).useCooldown(3.0F));
-    public static final DeferredItem<Item> ETERNAL_HEART=ITEMS.registerSimpleItem("eternal_heart",
-            ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.ETERNAL_HEART).useCooldown(3.0F));
+    //    圣遗物
+    public static final DeferredItem<Item> WAFER = ITEMS.registerSimpleItem("wafer",
+            () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.WAFER).useCooldown(3.0F));
+    public static final DeferredItem<Item> ETERNAL_HEART = ITEMS.registerSimpleItem("eternal_heart",
+            () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.ETERNAL_HEART).useCooldown(3.0F));
 
-    public static void register(IEventBus eventBus){
+    //    魔法道具
+    public static final DeferredItem<Item> SODOM_FIRE_AND_BRIMSTONE = ITEMS.registerItem("sodom_fire_and_brimstone",
+            SodomFireAndBrimstoneItem::new,
+            props -> props.stacksTo(1));
+    public static final DeferredItem<Item> PRAYER = ITEMS.registerItem("prayer",
+            PrayerItem::new,
+            props -> props.stacksTo(1).component(DataComponents.USE_EFFECTS,new UseEffects(false,true,1.0F)));
+
+    public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
-        Apocrypha.LOGGER.info("Registering Mod Items for "+Apocrypha.MOD_ID);
+        Apocrypha.LOGGER.info("Registering Mod Items for " + Apocrypha.MOD_ID);
+
+
     }
 }

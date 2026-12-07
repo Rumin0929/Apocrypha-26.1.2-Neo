@@ -19,10 +19,10 @@ import java.util.List;
 
 public class RainFireAndBrimstone {
 
-    public static List<BlockPos> selectTarget(ServerLevel serverLevel, Player player){
-        List<BlockPos> blockPosList =new ArrayList<>();
+    public static List<BlockPos> selectTarget(ServerLevel serverLevel, Player player, double selectRange) {
+        List<BlockPos> blockPosList = new ArrayList<>();
         int count = player.getRandom().nextInt(4, 7);
-        List<Mob> mobs = serverLevel.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(12));
+        List<Mob> mobs = serverLevel.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(selectRange));
         int size = mobs.size();
         if (size < count) {
             count = size;
@@ -48,22 +48,22 @@ public class RainFireAndBrimstone {
         return blockPosList;
     }
 
-    public static void destroyTarget(BlockPos centerPosition, ServerLevel serverLevel,Player player) {
-        AABB column =new AABB(
-                centerPosition.getX()-1,serverLevel.getMinY(),centerPosition.getZ()-1,
-                centerPosition.getX()+2,serverLevel.getMaxY()+1,centerPosition.getZ()+2
+    public static void destroyTarget(BlockPos centerPosition, ServerLevel serverLevel, Player player,float damage) {
+        AABB column = new AABB(
+                centerPosition.getX() - 1, serverLevel.getMinY(), centerPosition.getZ() - 1,
+                centerPosition.getX() + 2, serverLevel.getMaxY() + 1, centerPosition.getZ() + 2
         );
 
-        Holder<DamageType> type=serverLevel.registryAccess()
+        Holder<DamageType> type = serverLevel.registryAccess()
                 .lookupOrThrow(Registries.DAMAGE_TYPE)
                 .getOrThrow(ResourceKey.create(
                         Registries.DAMAGE_TYPE,
-                        Identifier.fromNamespaceAndPath("minecraft","generic_kill")
+                        Identifier.fromNamespaceAndPath("minecraft", "generic_kill")
                 ));
 
-        List<Mob> mobs=serverLevel.getEntitiesOfClass(Mob.class,column);
-        for (Mob mob:mobs){
-            mob.hurtServer(serverLevel, new DamageSource(type,player),60.0F);
+        List<Mob> mobs = serverLevel.getEntitiesOfClass(Mob.class, column);
+        for (Mob mob : mobs) {
+            mob.hurtServer(serverLevel, new DamageSource(type, player), damage);
         }
 
         for (int i = 0; i < 8; i++) {

@@ -51,7 +51,7 @@ public class TemperanceEffect extends MobEffect {
             Objects.requireNonNull(serverPlayer.getAttribute(Attributes.ATTACK_DAMAGE))
                     .addOrUpdateTransientModifier(new AttributeModifier(
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID,"temperance_effect"),
-                            Math.min((hungerTime+1)*0.001,12),AttributeModifier.Operation.ADD_VALUE
+                            Math.min((hungerTime+1)*0.003,8),AttributeModifier.Operation.ADD_VALUE
                     ));
         }
     }

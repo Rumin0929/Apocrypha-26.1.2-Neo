@@ -21,7 +21,6 @@
   "item.apocrypha.tarot.sun_card": "The Sun (Upright)",
   "item.apocrypha.tarot.judgement_card": "Judgement (Upright)",
   "item.apocrypha.tarot.world_card": "The World (Upright)",
-
   "item.apocrypha.tarot.card_wheel_of_fortune": "The Wheel of Fortune(Reversed)",
   "item.apocrypha.tarot.card_moon": "The Moon (Reversed)",
   "item.apocrypha.tarot.card_sun": "The Sun (Reversed)",
@@ -51,6 +50,9 @@
   "item.apocrypha.silver_ingot": "Silver Ingot",
 
   "item.apocrypha.bloodsucking_zombie_spawn_egg": "Bloodsucking Zombie Spawn Egg",
+
+  "item.apocrypha.sodom_fire_and_brimstone": "Sodom's Fire and Brimstone",
+  "item.apocrypha.prayer": "Prayer",
 
   "block.apocrypha.silver_block": "Block of Silver",
   "block.apocrypha.silver_ore": "Silver Ore",

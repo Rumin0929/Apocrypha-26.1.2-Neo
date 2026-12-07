@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "apocrypha:item/sodom_fire_and_brimstone"
+  }
+}

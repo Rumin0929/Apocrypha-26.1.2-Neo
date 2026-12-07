@@ -22,22 +22,22 @@ public class InsightEffect extends MobEffect {
     }
 
     @SubscribeEvent
-    public static void insight(PlayerTickEvent.Post event){
-        if (!(event.getEntity() instanceof ServerPlayer serverPlayer))return;
-        if (!(serverPlayer.hasEffect(ApocryphaModEffects.INSIGHT)))return;
-        if (serverPlayer.tickCount%200!=0)return;
+    public static void insight(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
+        if (!(serverPlayer.hasEffect(ApocryphaModEffects.INSIGHT))) return;
+        if (serverPlayer.tickCount % 200 != 0) return;
 
-        ServerLevel level=(ServerLevel) serverPlayer.level();
-        for (LivingEntity mob :level.getEntitiesOfClass(
+        ServerLevel serverLevel = (ServerLevel) serverPlayer.level();
+        for (LivingEntity mob : serverLevel.getEntitiesOfClass(
                 LivingEntity.class,
                 serverPlayer.getBoundingBox().inflate(80),
-                e->!(e instanceof Player))){
-            mob.addEffect(new MobEffectInstance(MobEffects.GLOWING,100,0));
+                e -> !(e instanceof Player))) {
+            mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
         }
         serverPlayer.removeEffect(MobEffects.DARKNESS);
         serverPlayer.removeEffect(MobEffects.BLINDNESS);
 
-        level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.6F, 1.0F);
+        serverLevel.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.6F, 1.0F);
 
     }
 }

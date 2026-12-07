@@ -111,6 +111,8 @@ public class Apocrypha {
             event.accept(ModItems.SILVER_LEGGINGS);
             event.accept(ModItems.SILVER_BOOTS);
             event.accept(ModItems.WHITE_KEY);
+            event.accept(ModItems.SODOM_FIRE_AND_BRIMSTONE);
+            event.accept(ModItems.PRAYER);
         }
     }
 

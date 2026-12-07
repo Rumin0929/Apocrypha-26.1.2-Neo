@@ -21,7 +21,6 @@
   "item.apocrypha.tarot.sun_card":"正·太阳卡",
   "item.apocrypha.tarot.judgement_card":"正·审判卡",
   "item.apocrypha.tarot.world_card": "正·世界卡",
-
   "item.apocrypha.tarot.card_wheel_of_fortune": "倒·命运之轮卡",
   "item.apocrypha.tarot.card_moon":"倒·月亮卡",
   "item.apocrypha.tarot.card_sun": "倒·太阳卡",
@@ -53,6 +52,9 @@
   "item.apocrypha.silver_ingot":"银锭",
 
   "item.apocrypha.bloodsucking_zombie_spawn_egg": "吸血僵尸刷怪蛋",
+
+  "item.apocrypha.sodom_fire_and_brimstone": "所多玛的硫磺与火",
+  "item.apocrypha.prayer": "祷告",
 
 
   "block.apocrypha.silver_block":"银块",
