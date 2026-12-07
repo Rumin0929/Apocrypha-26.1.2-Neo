@@ -1,4 +1,4 @@
-package com.rumin.apocrypha.util;
+package com.rumin.apocrypha.util.functions;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;

@@ -1,11 +1,11 @@
-package com.rumin.apocrypha.listener;
+package com.rumin.apocrypha.util.listener;
 
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.effect.DivineAegisEffect;
 import com.rumin.apocrypha.effect.GhostEffect;
 import com.rumin.apocrypha.effect.InvulnerabilityEffect;
 import com.rumin.apocrypha.effect.WaferEffect;
-import com.rumin.apocrypha.util.TeleportInvulnerability;
+import com.rumin.apocrypha.util.functions.TeleportInvulnerability;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;

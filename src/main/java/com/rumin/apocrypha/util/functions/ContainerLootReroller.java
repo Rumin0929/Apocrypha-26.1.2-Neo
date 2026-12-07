@@ -1,4 +1,4 @@
-package com.rumin.apocrypha.util;
+package com.rumin.apocrypha.util.functions;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;

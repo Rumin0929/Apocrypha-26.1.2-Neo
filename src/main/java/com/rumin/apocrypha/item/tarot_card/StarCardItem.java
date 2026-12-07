@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.item.tarot_card;
 
-import com.rumin.apocrypha.util.ContainerLootReroller;
-import com.rumin.apocrypha.util.LookedAtContainerFinder;
+import com.rumin.apocrypha.util.functions.ContainerLootReroller;
+import com.rumin.apocrypha.util.functions.LookedAtContainerFinder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;

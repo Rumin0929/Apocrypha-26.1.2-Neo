@@ -1,8 +1,7 @@
 package com.rumin.apocrypha.item.tarot_card;
 
 import com.rumin.apocrypha.tag.ModEntityTypeTags;
-import com.rumin.apocrypha.util.LookedAtMobFinder;
-import com.rumin.apocrypha.util.FriendlyMonsterGetter;
+import com.rumin.apocrypha.util.functions.LookedAtMobFinder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;

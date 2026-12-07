@@ -1,6 +1,6 @@
 package com.rumin.apocrypha.item.tarot_card;
 
-import com.rumin.apocrypha.util.TimeController;
+import com.rumin.apocrypha.util.functions.TimeController;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;

@@ -1,8 +1,8 @@
 package com.rumin.apocrypha.item.tarot_card;
 
 import com.rumin.apocrypha.effect.ApocryphaModEffects;
-import com.rumin.apocrypha.util.DoomCurse;
-import com.rumin.apocrypha.util.TeleportInvulnerability;
+import com.rumin.apocrypha.util.functions.DoomCurse;
+import com.rumin.apocrypha.util.functions.TeleportInvulnerability;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;

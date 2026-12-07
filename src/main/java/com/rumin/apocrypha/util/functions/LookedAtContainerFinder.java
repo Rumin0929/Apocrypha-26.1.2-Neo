@@ -1,4 +1,4 @@
-package com.rumin.apocrypha.util;
+package com.rumin.apocrypha.util.functions;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;

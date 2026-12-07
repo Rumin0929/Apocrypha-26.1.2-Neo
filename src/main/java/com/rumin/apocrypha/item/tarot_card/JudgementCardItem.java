@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.item.tarot_card;
 
 import com.rumin.apocrypha.sounds.ModSoundEvents;
-import com.rumin.apocrypha.util.RainFireAndBrimstone;
+import com.rumin.apocrypha.util.functions.RainFireAndBrimstone;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;

@@ -1,8 +1,8 @@
-package com.rumin.apocrypha.listener;
+package com.rumin.apocrypha.util.listener;
 
 import com.rumin.apocrypha.Apocrypha;
-import com.rumin.apocrypha.util.DoomCurse;
-import com.rumin.apocrypha.util.FriendlyMonsterGetter;
+import com.rumin.apocrypha.util.functions.DoomCurse;
+import com.rumin.apocrypha.util.functions.FriendlyMonsterGetter;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;

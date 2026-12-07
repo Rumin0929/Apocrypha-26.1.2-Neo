@@ -2,6 +2,7 @@ package com.rumin.apocrypha.item;
 
 import com.rumin.apocrypha.effect.ApocryphaModEffects;
 import com.rumin.apocrypha.tag.ModEntityTypeTags;
+import com.rumin.apocrypha.util.CurrentExperiencePoints;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EntityTypeTags;
@@ -24,7 +25,7 @@ public class PrayerItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (getCurrentExperiencePoints(player) == 0) {
+        if (CurrentExperiencePoints.get(player) == 0) {
             return InteractionResult.FAIL;
         }
         player.startUsingItem(hand);
@@ -46,9 +47,9 @@ public class PrayerItem extends Item {
         if (!(entity instanceof Player player)) return false;
         int heldTicks = getUseDuration(stack, player) - remainingTicks;
         if (level.isClientSide()) return false;
-        if (getCurrentExperiencePoints(player) == 0) return false;
-        if (getCurrentExperiencePoints(player) < heldTicks / 3) {
-            heldTicks = getCurrentExperiencePoints(player) * 3;
+        if (CurrentExperiencePoints.get(player) == 0) return false;
+        if (CurrentExperiencePoints.get(player) < heldTicks / 3) {
+            heldTicks = CurrentExperiencePoints.get(player) * 3;
         }
 
         for (Mob mob : level.getEntitiesOfClass(
@@ -65,10 +66,5 @@ public class PrayerItem extends Item {
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 1.0F);
 
         return true;
-    }
-
-    private int getCurrentExperiencePoints(Player player) {
-        int perLevel = player.getXpNeededForNextLevel();
-        return player.experienceLevel * perLevel + Math.round(player.experienceProgress * perLevel);
     }
 }

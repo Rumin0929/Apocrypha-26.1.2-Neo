@@ -1,4 +1,4 @@
-package com.rumin.apocrypha.util;
+package com.rumin.apocrypha.util.functions;
 
 import com.rumin.apocrypha.Apocrypha;
 import net.minecraft.core.Holder;
@@ -26,7 +26,7 @@ public class DoomCurse {
 
     //做标记以及是否成功打上标记
     public static boolean trySetTag(Player player, long doomTime) {
-        if (getDoomTime(player)>=0)return false;
+        if (getDoomTime(player) >= 0) return false;
         clearTag(player);
         player.addTag(PREFIX + doomTime);
         return true;

@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.item.tarot_card;
 
-import com.rumin.apocrypha.util.DoomCurse;
-import com.rumin.apocrypha.util.TeleportInvulnerability;
+import com.rumin.apocrypha.util.functions.DoomCurse;
+import com.rumin.apocrypha.util.functions.TeleportInvulnerability;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
