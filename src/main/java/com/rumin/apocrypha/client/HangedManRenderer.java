@@ -15,7 +15,7 @@ import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 
 @EventBusSubscriber(modid = Apocrypha.MOD_ID, value = Dist.CLIENT)
-public class HangedManHandler {
+public class HangedManRenderer {
     private static float currentRoll = 0.0F;
 
     @SubscribeEvent

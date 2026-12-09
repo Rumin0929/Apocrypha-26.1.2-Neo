@@ -110,6 +110,8 @@ public class ModItems {
             p -> new AxeItem(ModToolMaterials.SILVER, 6.0F, -3.1F, p));
     public static final DeferredItem<Item> SILVER_HOE = ITEMS.registerItem("silver_hoe",
             p -> new HoeItem(ModToolMaterials.SILVER, -2.0F, -1.0F, p));
+    public static final DeferredItem<Item> SWORD_OF_SHECHEM = ITEMS.registerItem("sword_of_shechem",
+            p -> new SwordOfShechemItem(p.sword(ToolMaterial.DIAMOND, 3.0F, -2.4F)));
 
     //    盔甲
     public static final DeferredItem<Item> SILVER_HELMET = ITEMS.registerItem("silver_helmet",
@@ -138,7 +140,7 @@ public class ModItems {
             props -> props.stacksTo(1));
     public static final DeferredItem<Item> PRAYER = ITEMS.registerItem("prayer",
             PrayerItem::new,
-            props -> props.stacksTo(1).component(DataComponents.USE_EFFECTS,new UseEffects(false,true,1.0F)));
+            props -> props.stacksTo(1).component(DataComponents.USE_EFFECTS, new UseEffects(false, true, 1.0F)));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

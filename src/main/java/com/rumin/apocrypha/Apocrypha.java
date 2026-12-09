@@ -1,5 +1,6 @@
 package com.rumin.apocrypha;
 
+import com.rumin.apocrypha.attachment.ModAttachments;
 import com.rumin.apocrypha.block.ModBlocks;
 import com.rumin.apocrypha.effect.ApocryphaModEffects;
 import com.rumin.apocrypha.entity.ModEntities;
@@ -51,6 +52,7 @@ public class Apocrypha {
         ApocryphaModEffects.register(modEventBus);
         ModEntities.register(modEventBus);
         ModSoundEvents.register(modEventBus);
+        ModAttachments.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (Apocrypha) to respond directly to events.
@@ -113,6 +115,7 @@ public class Apocrypha {
             event.accept(ModItems.WHITE_KEY);
             event.accept(ModItems.SODOM_FIRE_AND_BRIMSTONE);
             event.accept(ModItems.PRAYER);
+            event.accept(ModItems.SWORD_OF_SHECHEM);
         }
     }
 

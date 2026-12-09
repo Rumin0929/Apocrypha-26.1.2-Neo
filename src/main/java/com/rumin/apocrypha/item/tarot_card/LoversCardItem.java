@@ -19,6 +19,7 @@ public class LoversCardItem extends Item {
 
     private static final String PREFIX ="apocrypha:lovers_card_";
 
+    @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         InteractionResult result = super.use(level, player, hand);
 

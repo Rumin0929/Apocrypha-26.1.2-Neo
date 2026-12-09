@@ -25,25 +25,28 @@
   "item.apocrypha.tarot.card_moon": "The Moon (Reversed)",
   "item.apocrypha.tarot.card_sun": "The Sun (Reversed)",
 
-  "item.apocrypha.white_key": "White Key",
-  "item.apocrypha.oozing_rotten_flesh": "Blood-Oozing Rotten Flesh",
-
   "item.apocrypha.wafer": "The Wafer",
   "item.apocrypha.eternal_heart": "Heart of Eternity",
 
   "effect.apocrypha.wafer": "The Wafer",
   "effect.apocrypha.eternal_heart": "Heart of Eternity",
 
-  "item.apocrypha.silver_sword": "Silver Sword",
   "item.apocrypha.silver_pickaxe": "Silver Pickaxe",
   "item.apocrypha.silver_axe": "Silver Axe",
   "item.apocrypha.silver_hoe": "Silver Hoe",
   "item.apocrypha.silver_shovel": "Silver Shovel",
 
+  "item.apocrypha.silver_sword": "Silver Sword",
   "item.apocrypha.silver_helmet": "Silver Helmet",
   "item.apocrypha.silver_chestplate": "Silver Chestplate",
   "item.apocrypha.silver_leggings": "Silver Leggings",
   "item.apocrypha.silver_boots": "Silver Boots",
+  "item.apocrypha.white_key": "White Key",
+  "item.apocrypha.sodom_fire_and_brimstone": "Sodom's Fire and Brimstone",
+  "item.apocrypha.prayer": "Prayer",
+  "item.apocrypha.sword_of_shechem": "Sword of Shechem",
+
+  "item.apocrypha.oozing_rotten_flesh": "Blood-Oozing Rotten Flesh",
 
   "item.apocrypha.emerald_shard": "Emerald Shard",
   "item.apocrypha.raw_silver": "Raw Silver",
@@ -51,14 +54,10 @@
 
   "item.apocrypha.bloodsucking_zombie_spawn_egg": "Bloodsucking Zombie Spawn Egg",
 
-  "item.apocrypha.sodom_fire_and_brimstone": "Sodom's Fire and Brimstone",
-  "item.apocrypha.prayer": "Prayer",
-
   "block.apocrypha.silver_block": "Block of Silver",
   "block.apocrypha.silver_ore": "Silver Ore",
   "block.apocrypha.deepslate_silver_ore": "Deepslate Silver Ore",
   "block.apocrypha.raw_silver_block": "Block of Raw Silver",
-
 
   "effect.apocrypha.invulnerability": "Invulnerability",
   "effect.apocrypha.hemophobia": "Hemophobia",
@@ -68,12 +67,12 @@
   "effect.apocrypha.temperance": "Temperance",
   "effect.apocrypha.hanged_man": "The Hanged Man",
   "effect.apocrypha.bloodlust": "Bloodlust",
+  "effect.apocrypha.shechem_curse": "Curse of Shechem",
 
   "entity.apocrypha.bloodsucking_zombie": "Bloodsucking Zombie",
   "entity.apocrypha.minion_vex": "Minion Vex",
 
   "enchantment.apocrypha.fool_upright": "The Fool",
-
 
   "itemGroup1.apocrypha": "Tarot",
   "itemGroup2.apocrypha": "Relic",
@@ -83,6 +82,15 @@
   "subtitles.apocrypha.shield_broke": "Shield Broke",
   "subtitles.apocrypha.fire_and_brimstone": "Rain down Fire and Brimstone",
   "subtitles.apocrypha.specialist": "Good Item!!!",
+
+
+
+
+
+
+
+
+
 
   "apocrypha.configuration.title": "Apocrypha Configs",
   "apocrypha.configuration.section.apocrypha.common.toml": "Apocrypha Configs",

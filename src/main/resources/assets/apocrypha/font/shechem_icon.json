@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "apocrypha:mob_effect/shechem_curse.png",
+      "height": 18,
+      "ascent": 18,
+      "chars": ["\uE000"]
+    }
+  ]
+}

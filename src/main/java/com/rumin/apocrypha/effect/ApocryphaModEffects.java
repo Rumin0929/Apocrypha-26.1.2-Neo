@@ -61,9 +61,12 @@ public class ApocryphaModEffects {
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.bloodlust"),
                             2, AttributeModifier.Operation.ADD_VALUE);
                     addAttributeModifier(Attributes.MOVEMENT_SPEED,
-                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID,"effect.bloodlust"),
-                            0.2,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.bloodlust"),
+                            0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
                 }
+            });
+    public static final DeferredHolder<MobEffect, MobEffect> SHECHEM_CURSE =
+            EFFECTS.register("shechem_curse", () -> new MobEffect(MobEffectCategory.HARMFUL, 5639186) {
             });
 
 

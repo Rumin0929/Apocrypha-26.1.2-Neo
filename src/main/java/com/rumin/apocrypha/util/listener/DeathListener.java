@@ -2,7 +2,7 @@ package com.rumin.apocrypha.util.listener;
 
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.util.functions.DoomCurse;
-import com.rumin.apocrypha.util.functions.FriendlyMonsterGetter;
+import com.rumin.apocrypha.util.functions.FriendlyMonster;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -15,6 +15,6 @@ public class DeathListener {
     public static void onDeath(LivingDeathEvent event){
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer))return;
         DoomCurse.deathHandler(event);
-        FriendlyMonsterGetter.deathClearTag(serverPlayer);
+        FriendlyMonster.deathClearTag(serverPlayer);
     }
 }

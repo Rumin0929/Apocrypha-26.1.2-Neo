@@ -25,37 +25,34 @@
   "item.apocrypha.tarot.card_moon":"倒·月亮卡",
   "item.apocrypha.tarot.card_sun": "倒·太阳卡",
 
-  "item.apocrypha.white_key": "白键",
-  "item.apocrypha.oozing_rotten_flesh": "渗血腐肉",
-
   "item.apocrypha.wafer":"圣饼",
   "item.apocrypha.eternal_heart": "永恒之心",
 
   "effect.apocrypha.wafer":"圣饼",
   "effect.apocrypha.eternal_heart": "永恒之心",
 
-  "item.apocrypha.silver_sword": "银剑",
   "item.apocrypha.silver_pickaxe": "银镐",
   "item.apocrypha.silver_axe": "银斧",
   "item.apocrypha.silver_hoe": "银锄",
   "item.apocrypha.silver_shovel": "银锹",
 
+  "item.apocrypha.silver_sword": "银剑",
   "item.apocrypha.silver_helmet": "银头盔",
   "item.apocrypha.silver_chestplate": "银胸甲",
   "item.apocrypha.silver_leggings": "银护腿",
   "item.apocrypha.silver_boots": "银靴子",
+  "item.apocrypha.white_key": "白键",
+  "item.apocrypha.sodom_fire_and_brimstone": "所多玛的硫磺与火",
+  "item.apocrypha.prayer": "祷告",
+  "item.apocrypha.sword_of_shechem": "示剑",
 
-
+  "item.apocrypha.oozing_rotten_flesh": "渗血腐肉",
 
   "item.apocrypha.emerald_shard":"绿宝石碎片",
   "item.apocrypha.raw_silver": "粗银",
   "item.apocrypha.silver_ingot":"银锭",
 
   "item.apocrypha.bloodsucking_zombie_spawn_egg": "吸血僵尸刷怪蛋",
-
-  "item.apocrypha.sodom_fire_and_brimstone": "所多玛的硫磺与火",
-  "item.apocrypha.prayer": "祷告",
-
 
   "block.apocrypha.silver_block":"银块",
   "block.apocrypha.silver_ore":"银矿石",
@@ -70,6 +67,7 @@
   "effect.apocrypha.temperance":"节制",
   "effect.apocrypha.hanged_man": "倒吊人",
   "effect.apocrypha.bloodlust": "嗜血",
+  "effect.apocrypha.shechem_curse": "示剑诅咒",
 
   "entity.apocrypha.bloodsucking_zombie": "吸血僵尸",
   "entity.apocrypha.minion_vex": "仆从恼鬼",

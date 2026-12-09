@@ -9,7 +9,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 
 @EventBusSubscriber(modid = Apocrypha.MOD_ID)
-public class FriendlyMonsterGetter {
+public class FriendlyMonster {
     private static final float PLAY_SOUND_CHANCE = 0.1F;
     private static final String PREFIX ="apocrypha:lovers_card_";
 
