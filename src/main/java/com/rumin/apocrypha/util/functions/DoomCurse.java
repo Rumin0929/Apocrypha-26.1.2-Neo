@@ -55,7 +55,7 @@ public class DoomCurse {
     public static void executeDoom(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
         Holder<WorldClock> clock = server.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
-        long currentTime = server.clockManager().getTotalTicks(clock);
+        long currentTime = server.clockManager().getInstance(clock).totalTicks();
 
         for (ServerPlayer serverPlayer : server.getPlayerList().getPlayers()) {
             long doomTime = getDoomTime(serverPlayer);

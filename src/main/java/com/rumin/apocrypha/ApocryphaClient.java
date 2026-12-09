@@ -5,24 +5,34 @@ import com.rumin.apocrypha.entity.ModEntities;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.VexRenderer;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.registries.DeferredClientRegister;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
 @Mod(value = Apocrypha.MOD_ID, dist = Dist.CLIENT)
 // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
 @EventBusSubscriber(modid = Apocrypha.MOD_ID, value = Dist.CLIENT)
 public class ApocryphaClient {
-    public ApocryphaClient(ModContainer container) {
+    private static final DeferredClientRegister.EntityRenderers ENTITY_RENDERERS =
+            new DeferredClientRegister.EntityRenderers(Apocrypha.MOD_ID);
+
+    static {
+        ENTITY_RENDERERS.registerRenderer(ModEntities.BLOODSUCKING_ZOMBIE,BloodsuckingZombieRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntities.MINION_VEX,VexRenderer::new);
+    }
+
+    public ApocryphaClient(IEventBus modEventBus, ModContainer container) {
         // Allows NeoForge to create a config screen for this mod's configs.
         // The config screen is accessed by going to the Mods screen > clicking on your mod > clicking on config.
         // Do not forget to add translations for your config options to the en_us.json file.
+        ENTITY_RENDERERS.register(modEventBus);
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
     }
 
@@ -31,11 +41,5 @@ public class ApocryphaClient {
         // Some client setup code
         Apocrypha.LOGGER.info("HELLO FROM CLIENT SETUP");
         Apocrypha.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
-    }
-
-    @SubscribeEvent
-    static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event){
-        event.registerEntityRenderer(ModEntities.BLOODSUCKING_ZOMBIE.get(), BloodsuckingZombieRenderer::new);
-        event.registerEntityRenderer(ModEntities.MINION_VEX.get(), VexRenderer::new);
     }
 }

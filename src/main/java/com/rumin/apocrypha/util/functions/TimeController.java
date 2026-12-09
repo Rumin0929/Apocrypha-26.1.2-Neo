@@ -48,7 +48,7 @@ public final class TimeController {
         MinecraftServer server = event.getServer();
         Holder<WorldClock> clock = server.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
 
-        if (server.clockManager().getTotalTicks(clock) >= accelerateTarget) {
+        if (server.clockManager().getInstance(clock).totalTicks() >= accelerateTarget) {
             server.clockManager().setTotalTicks(clock, accelerateTarget);
             server.clockManager().setRate(clock, 1.0F);
             acceleratePriority = 0;

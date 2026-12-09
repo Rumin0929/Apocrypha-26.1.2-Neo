@@ -28,6 +28,8 @@
     "minecraft:river"
   ],
   "spawners": [
-    {"type": "apocrypha:bloodsucking_zombie", "weight": 30, "minCount": 1, "maxCount": 4}
+    {"type": "apocrypha:bloodsucking_zombie",
+      "weight": 30,
+      "count": {"type": "minecraft:uniform","min_inclusive": 1,"max_inclusive": 4}}
   ]
 }

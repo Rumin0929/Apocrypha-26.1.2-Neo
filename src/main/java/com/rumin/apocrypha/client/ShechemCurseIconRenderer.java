@@ -19,6 +19,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.client.event.RenderNameTagEvent;
+import org.joml.Matrix4f;
+import org.joml.Matrix4fc;
 
 import java.awt.*;
 import java.util.Collections;
@@ -60,7 +62,7 @@ public class ShechemCurseIconRenderer {
         PoseStack poseStack = event.getPoseStack();
         poseStack.pushPose();
         poseStack.translate(0.0F, renderState.boundingBoxHeight + 0.5F, 0.0F);
-        poseStack.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().rotation());
+        poseStack.mulPose(new Matrix4f().rotation(Minecraft.getInstance().gameRenderer.mainCamera().rotation()));
         poseStack.scale(0.025F, -0.025F, 0.025F);
         event.getSubmitNodeCollector().submitText(
                 poseStack, -9.0F, 0.0F, ICON, false,

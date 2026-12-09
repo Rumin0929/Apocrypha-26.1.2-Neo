@@ -25,7 +25,7 @@ public class SunCardItem extends Item {
             MinecraftServer server = level.getServer();
             if (server != null) {
                 Holder<WorldClock> clock = server.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
-                long currentTime = server.clockManager().getTotalTicks(clock);
+                long currentTime = server.clockManager().getInstance(clock).totalTicks();
                 long currentDay = currentTime / 24000;
                 long targetTime = currentDay * 24000 + 22200;
                 if (targetTime <= currentTime) targetTime += 24000;

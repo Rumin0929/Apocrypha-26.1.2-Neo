@@ -42,7 +42,7 @@ public class SwordOfShechemItem extends Item {
                                 Registries.DAMAGE_TYPE,
                                 Identifier.fromNamespaceAndPath("minecraft", "magic")
                         ));
-                victim.invulnerableTime = 0;
+                victim.setInvulnerableTime(0);
                 for (Mob mob : mobs) {
                     mob.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 1));
                     if (mob.equals(victim)) {

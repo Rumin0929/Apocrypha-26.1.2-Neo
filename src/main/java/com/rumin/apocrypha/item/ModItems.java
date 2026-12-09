@@ -105,11 +105,11 @@ public class ModItems {
     public static final DeferredItem<Item> SILVER_PICKAXE = ITEMS.registerItem("silver_pickaxe",
             p -> new Item(p.pickaxe(ModToolMaterials.SILVER, 1.0F, -2.8F)));
     public static final DeferredItem<Item> SILVER_SHOVEL = ITEMS.registerItem("silver_shovel",
-            p -> new ShovelItem(ModToolMaterials.SILVER, 1.5F, -3.0F, p));
+            p -> new Item(p.shovel(ModToolMaterials.SILVER, 1.5F, -3.0F)));
     public static final DeferredItem<Item> SILVER_AXE = ITEMS.registerItem("silver_axe",
-            p -> new AxeItem(ModToolMaterials.SILVER, 6.0F, -3.1F, p));
+            p -> new Item(p.axe(ModToolMaterials.SILVER, 6.0F, -3.1F)));
     public static final DeferredItem<Item> SILVER_HOE = ITEMS.registerItem("silver_hoe",
-            p -> new HoeItem(ModToolMaterials.SILVER, -2.0F, -1.0F, p));
+            p -> new Item(p.hoe(ModToolMaterials.SILVER, -2.0F, -1.0F)));
     public static final DeferredItem<Item> SWORD_OF_SHECHEM = ITEMS.registerItem("sword_of_shechem",
             p -> new SwordOfShechemItem(p.sword(ToolMaterial.DIAMOND, 3.0F, -2.4F)));
 
@@ -125,7 +125,7 @@ public class ModItems {
 
     //    刷怪蛋
     public static final DeferredItem<Item> BLOODSUCKING_ZOMBIE_SPAWN_EGG = ITEMS.registerItem("bloodsucking_zombie_spawn_egg",
-            p -> new SpawnEggItem(p.spawnEgg(ModEntities.BLOODSUCKING_ZOMBIE.get())));
+            p -> new SpawnEggItem(p.spawns(ModEntities.BLOODSUCKING_ZOMBIE.get())));
 
 
     //    圣遗物

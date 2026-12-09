@@ -129,7 +129,7 @@ public class ModConsumables {
 
 
     public static Consumable.Builder defaultTarot() {
-        return Consumable.builder().consumeSeconds(0F).animation(ItemUseAnimation.NONE).sound(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BOOK_PAGE_TURN)).hasConsumeParticles(false);
+        return Consumable.builder().consumeSeconds(0F).animation(ItemUseAnimation.NONE).sound(SoundEvents.BOOK_PAGE_TURN).hasConsumeParticles(false);
     }
 
     public static Consumable.Builder defaultRelic() {

@@ -31,7 +31,7 @@ public class WheelOfFortuneCardItem extends Item {
             MinecraftServer server = level.getServer();
             if (server!=null){
                 Holder<WorldClock>clock=server.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
-                long currentTime=server.clockManager().getTotalTicks(clock);
+                long currentTime=server.clockManager().getInstance(clock).totalTicks();
                 Random r=new Random();
                 long aliveTime=r.nextLong(14400,26401);
                 long doomTime =currentTime+aliveTime;

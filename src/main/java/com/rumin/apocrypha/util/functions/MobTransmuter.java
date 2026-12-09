@@ -2,11 +2,8 @@ package com.rumin.apocrypha.util.functions;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.ConversionParams;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.monster.Slime;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.monster.cubemob.Slime;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 
 import java.util.HashMap;
@@ -36,40 +33,40 @@ public final class MobTransmuter {
     private static final Map<EntityType<?>,EntityType<?>> TYPE_RULES =new HashMap<>();
 
     static {
-        TYPE_RULES.put(EntityType.HUSK,EntityType.ZOMBIE);
-        TYPE_RULES.put(EntityType.DROWNED,EntityType.ZOMBIE);
-        TYPE_RULES.put(EntityType.GIANT,EntityType.ZOMBIE);
-        TYPE_RULES.put(EntityType.SKELETON,EntityType.ZOMBIE);
-        TYPE_RULES.put(EntityType.STRAY,EntityType.SKELETON);
-        TYPE_RULES.put(EntityType.BOGGED,EntityType.SKELETON);
-        TYPE_RULES.put(EntityType.PARCHED,EntityType.SKELETON);
-        TYPE_RULES.put(EntityType.WITHER_SKELETON,EntityType.SKELETON);
-        TYPE_RULES.put(EntityType.EVOKER,EntityType.WITCH);
-        TYPE_RULES.put(EntityType.ILLUSIONER,EntityType.WITCH);
-        TYPE_RULES.put(EntityType.WITCH,EntityType.VILLAGER);
-        TYPE_RULES.put(EntityType.ZOMBIE_VILLAGER,EntityType.VILLAGER);
-        TYPE_RULES.put(EntityType.PILLAGER,EntityType.VILLAGER);
-        TYPE_RULES.put(EntityType.VINDICATOR,EntityType.VILLAGER);
-        TYPE_RULES.put(EntityType.CAVE_SPIDER,EntityType.SPIDER);
-        TYPE_RULES.put(EntityType.ENDERMAN,EntityType.ENDERMITE);
-        TYPE_RULES.put(EntityType.GUARDIAN,EntityType.COD);
-        TYPE_RULES.put(EntityType.ZOGLIN,EntityType.HOGLIN);
-        TYPE_RULES.put(EntityType.HOGLIN,EntityType.PIG);
-        TYPE_RULES.put(EntityType.PIGLIN_BRUTE,EntityType.PIGLIN);
-        TYPE_RULES.put(EntityType.ZOMBIFIED_PIGLIN,EntityType.PIGLIN);
-        TYPE_RULES.put(EntityType.PIGLIN,EntityType.PIG);
-        TYPE_RULES.put(EntityType.CREEPER,EntityType.PIG);
-        TYPE_RULES.put(EntityType.PHANTOM,EntityType.BAT);
-        TYPE_RULES.put(EntityType.ZOMBIE_NAUTILUS,EntityType.NAUTILUS);
-        TYPE_RULES.put(EntityType.ZOMBIE_HORSE,EntityType.HORSE);
-        TYPE_RULES.put(EntityType.SKELETON_HORSE,EntityType.HORSE);
-        TYPE_RULES.put(EntityType.VEX,EntityType.ALLAY);
-        TYPE_RULES.put(EntityType.GHAST,EntityType.CAT);
-        TYPE_RULES.put(EntityType.GLOW_SQUID,EntityType.SQUID);
-        TYPE_RULES.put(EntityType.MOOSHROOM,EntityType.COW);
-        TYPE_RULES.put(EntityType.CAMEL_HUSK,EntityType.CAMEL);
-        TYPE_RULES.put(EntityType.TRADER_LLAMA,EntityType.LLAMA);
-        TYPE_RULES.put(EntityType.FROG,EntityType.TADPOLE);
+        TYPE_RULES.put(EntityTypes.HUSK,EntityTypes.ZOMBIE);
+        TYPE_RULES.put(EntityTypes.DROWNED,EntityTypes.ZOMBIE);
+        TYPE_RULES.put(EntityTypes.GIANT,EntityTypes.ZOMBIE);
+        TYPE_RULES.put(EntityTypes.SKELETON,EntityTypes.ZOMBIE);
+        TYPE_RULES.put(EntityTypes.STRAY,EntityTypes.SKELETON);
+        TYPE_RULES.put(EntityTypes.BOGGED,EntityTypes.SKELETON);
+        TYPE_RULES.put(EntityTypes.PARCHED,EntityTypes.SKELETON);
+        TYPE_RULES.put(EntityTypes.WITHER_SKELETON,EntityTypes.SKELETON);
+        TYPE_RULES.put(EntityTypes.EVOKER,EntityTypes.WITCH);
+        TYPE_RULES.put(EntityTypes.ILLUSIONER,EntityTypes.WITCH);
+        TYPE_RULES.put(EntityTypes.WITCH,EntityTypes.VILLAGER);
+        TYPE_RULES.put(EntityTypes.ZOMBIE_VILLAGER,EntityTypes.VILLAGER);
+        TYPE_RULES.put(EntityTypes.PILLAGER,EntityTypes.VILLAGER);
+        TYPE_RULES.put(EntityTypes.VINDICATOR,EntityTypes.VILLAGER);
+        TYPE_RULES.put(EntityTypes.CAVE_SPIDER,EntityTypes.SPIDER);
+        TYPE_RULES.put(EntityTypes.ENDERMAN,EntityTypes.ENDERMITE);
+        TYPE_RULES.put(EntityTypes.GUARDIAN,EntityTypes.COD);
+        TYPE_RULES.put(EntityTypes.ZOGLIN,EntityTypes.HOGLIN);
+        TYPE_RULES.put(EntityTypes.HOGLIN,EntityTypes.PIG);
+        TYPE_RULES.put(EntityTypes.PIGLIN_BRUTE,EntityTypes.PIGLIN);
+        TYPE_RULES.put(EntityTypes.ZOMBIFIED_PIGLIN,EntityTypes.PIGLIN);
+        TYPE_RULES.put(EntityTypes.PIGLIN,EntityTypes.PIG);
+        TYPE_RULES.put(EntityTypes.CREEPER,EntityTypes.PIG);
+        TYPE_RULES.put(EntityTypes.PHANTOM,EntityTypes.BAT);
+        TYPE_RULES.put(EntityTypes.ZOMBIE_NAUTILUS,EntityTypes.NAUTILUS);
+        TYPE_RULES.put(EntityTypes.ZOMBIE_HORSE,EntityTypes.HORSE);
+        TYPE_RULES.put(EntityTypes.SKELETON_HORSE,EntityTypes.HORSE);
+        TYPE_RULES.put(EntityTypes.VEX,EntityTypes.ALLAY);
+        TYPE_RULES.put(EntityTypes.GHAST,EntityTypes.CAT);
+        TYPE_RULES.put(EntityTypes.GLOW_SQUID,EntityTypes.SQUID);
+        TYPE_RULES.put(EntityTypes.MOOSHROOM,EntityTypes.COW);
+        TYPE_RULES.put(EntityTypes.CAMEL_HUSK,EntityTypes.CAMEL);
+        TYPE_RULES.put(EntityTypes.TRADER_LLAMA,EntityTypes.LLAMA);
+        TYPE_RULES.put(EntityTypes.FROG,EntityTypes.TADPOLE);
     }
 
     public static void transmuteAround(ServerPlayer serverPlayer, double radius){

@@ -24,7 +24,7 @@ public class CardSunItem extends Item {
             MinecraftServer server=level.getServer();
             if (server!=null){
                 Holder<WorldClock> clock=server.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
-                long currentTime=server.clockManager().getTotalTicks(clock);
+                long currentTime=server.clockManager().getInstance(clock).totalTicks();
                 long currentDayTime=currentTime%24000;
                 if (currentDayTime>=11834&&currentDayTime<22200){
                     server.clockManager().setTotalTicks(clock,currentTime-currentDayTime+30000);
