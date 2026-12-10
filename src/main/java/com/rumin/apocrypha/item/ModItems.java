@@ -2,6 +2,9 @@ package com.rumin.apocrypha.item;
 
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.entity.ModEntities;
+import com.rumin.apocrypha.item.relic.BerserkBloodRingItem;
+import com.rumin.apocrypha.item.relic.EternalHeartItem;
+import com.rumin.apocrypha.item.relic.WaferItem;
 import com.rumin.apocrypha.item.tarot_card.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.*;
@@ -99,7 +102,7 @@ public class ModItems {
     public static final DeferredItem<Item> SILVER_INGOT = ITEMS.registerSimpleItem("silver_ingot");
     public static final DeferredItem<Item> EMERALD_SHARD = ITEMS.registerSimpleItem("emerald_shard");
 
-    //    工具
+    //    工具武器
     public static final DeferredItem<Item> SILVER_SWORD = ITEMS.registerItem("silver_sword",
             p -> new Item(p.sword(ModToolMaterials.SILVER, 3.0F, -2.4F)));
     public static final DeferredItem<Item> SILVER_PICKAXE = ITEMS.registerItem("silver_pickaxe",
@@ -113,7 +116,7 @@ public class ModItems {
     public static final DeferredItem<Item> OOZING_SWORD = ITEMS.registerItem("oozing_sword",
             p -> new OozingSwordItem(p.sword(ToolMaterial.IRON, 3.0F, -2.4F)));
     public static final DeferredItem<Item> SWORD_OF_SHECHEM = ITEMS.registerItem("sword_of_shechem",
-            p -> new SwordOfShechemItem(p.sword(ToolMaterial.DIAMOND, 3.0F, -2.4F)));
+            p -> new SwordOfShechemItem(p.sword(ToolMaterial.NETHERITE, 2.0F, -2.4F)));
 
     //    盔甲
     public static final DeferredItem<Item> SILVER_HELMET = ITEMS.registerItem("silver_helmet",
@@ -131,12 +134,15 @@ public class ModItems {
 
 
     //    圣遗物
-    public static final DeferredItem<Item> WAFER = ITEMS.registerSimpleItem("wafer",
-            () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.WAFER).useCooldown(3.0F));
-    public static final DeferredItem<Item> ETERNAL_HEART = ITEMS.registerSimpleItem("eternal_heart",
-            () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.ETERNAL_HEART).useCooldown(3.0F));
-    public static final DeferredItem<Item> BERSERK_BLOOD_RING =ITEMS.registerSimpleItem("berserk_blood_ring",
-            ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.BERSERK_BLOOD_RING).useCooldown(3.0F));
+    public static final DeferredItem<Item> WAFER = ITEMS.registerItem("wafer",
+            WaferItem::new,
+            props->props.component(DataComponents.CONSUMABLE, ModConsumables.WAFER).useCooldown(3.0F));
+    public static final DeferredItem<Item> ETERNAL_HEART = ITEMS.registerItem("eternal_heart",
+            EternalHeartItem::new,
+            props->props.component(DataComponents.CONSUMABLE, ModConsumables.ETERNAL_HEART).useCooldown(3.0F));
+    public static final DeferredItem<Item> BERSERK_BLOOD_RING =ITEMS.registerItem("berserk_blood_ring",
+            BerserkBloodRingItem::new,
+            props->props.component(DataComponents.CONSUMABLE,ModConsumables.BERSERK_BLOOD_RING).useCooldown(3.0F));
 
     //    魔法道具
     public static final DeferredItem<Item> SODOM_FIRE_AND_BRIMSTONE = ITEMS.registerItem("sodom_fire_and_brimstone",

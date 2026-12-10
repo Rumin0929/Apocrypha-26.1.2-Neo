@@ -114,24 +114,9 @@ public class ModConsumables {
 
 
 //    圣遗物
-    public static final Consumable WAFER = ModConsumables.defaultRelic()
-            .onConsume(
-                    new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(ApocryphaModEffects.WAFER, -1, 0, false, false, false)
-                    )
-            ).build();
-    public static final Consumable ETERNAL_HEART = ModConsumables.defaultRelic()
-            .onConsume(
-                    new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(ApocryphaModEffects.ETERNAL_HEART, -1, 0, false, false, false)
-                    )
-            ).build();
-    public static final Consumable BERSERK_BLOOD_RING =ModConsumables.defaultRelic()
-            .onConsume(
-                    new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(ApocryphaModEffects.BERSERK_BLOOD_RING,-1,0,false,false,false)
-                    )
-            ).build();
+    public static final Consumable WAFER = ModConsumables.defaultRelic().build();
+    public static final Consumable ETERNAL_HEART = ModConsumables.defaultRelic().build();
+    public static final Consumable BERSERK_BLOOD_RING = ModConsumables.defaultRelic().build();
 
 
     public static Consumable.Builder defaultTarot() {
