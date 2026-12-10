@@ -13,15 +13,15 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
 @Mod(value = Apocrypha.MOD_ID, dist = Dist.CLIENT)
 // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
 @EventBusSubscriber(modid = Apocrypha.MOD_ID, value = Dist.CLIENT)
 public class ApocryphaClient {
-    private static final DeferredClientRegister.EntityRenderers ENTITY_RENDERERS =
-            new DeferredClientRegister.EntityRenderers(Apocrypha.MOD_ID);
+    private static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERERS =
+            DependentDeferredRegister.createEntityRenderers(Apocrypha.MOD_ID);
 
     static {
         ENTITY_RENDERERS.registerRenderer(ModEntities.BLOODSUCKING_ZOMBIE,BloodsuckingZombieRenderer::new);
