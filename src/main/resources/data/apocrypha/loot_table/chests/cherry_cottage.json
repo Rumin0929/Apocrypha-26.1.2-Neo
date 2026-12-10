@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {"type": "minecraft:uniform","min": 3.0,"max": 6.0},
+      "bonus_rolls": 1,
+      "entries": [
+        {"type": "minecraft:item","name": "minecraft:glow_berries","weight": 3,
+          "functions": [{"function":"minecraft:set_count","add": false,
+            "count": {"type": "minecraft:uniform","min":2.0,"max": 4.0}}]
+        },
+        {"type": "minecraft:item","name": "minecraft:bone_meal","weight": 5,
+          "functions": [{"function":"minecraft:set_count","add": false,
+            "count": {"type": "minecraft:uniform","min":4.0,"max": 7.0}}]
+        },
+        {"type": "minecraft:item","name": "minecraft:pink_dye","weight": 3,
+          "functions": [{"function":"minecraft:set_count","add": false,
+            "count": {"type": "minecraft:uniform","min":2.0,"max": 5.0}}]
+        },
+        {"type": "minecraft:item","name": "minecraft:pink_wool","weight": 3,
+          "functions": [{"function":"minecraft:set_count","add": false,
+            "count": {"type": "minecraft:uniform","min":2.0,"max": 4.0}}]
+        },
+        {"type": "minecraft:item","name": "minecraft:cake","weight": 1},
+        {"type": "minecraft:item","name": "minecraft:cookie","weight": 3,
+          "functions": [{"function":"minecraft:set_count","add": false,
+            "count": {"type": "minecraft:uniform","min":3.0,"max": 5.0}}]
+        },
+        {"type": "minecraft:item","name": "apocrypha:tarot/lovers_card","weight": 5,
+          "functions": [{"function":"minecraft:set_count","add": false,
+            "count": {"type": "minecraft:uniform","min":1.0,"max": 2.0}}]
+        },
+        {"type": "minecraft:item","name": "minecraft:golden_dandelion","weight": 3,
+          "functions": [{"function":"minecraft:set_count","add": false,
+            "count": {"type": "minecraft:uniform","min":1.0,"max": 2.0}}]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "minecraft:chests/cherry_cottage"
+}
