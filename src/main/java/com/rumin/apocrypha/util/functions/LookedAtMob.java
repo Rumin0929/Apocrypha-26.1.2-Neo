@@ -7,7 +7,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-public class LookedAtMobFinder {
+public class LookedAtMob {
 
     public static Mob findMob(ServerPlayer serverPlayer) {
         ServerLevel serverLevel = serverPlayer.level();

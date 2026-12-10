@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "apocrypha:oozing_rotten_flesh",
+    "X": "minecraft:iron_sword"
+  },
+  "pattern": [
+    "###",
+    "#X#",
+    "###"
+  ],
+  "result": {
+    "id": "apocrypha:oozing_sword"
+  }
+}

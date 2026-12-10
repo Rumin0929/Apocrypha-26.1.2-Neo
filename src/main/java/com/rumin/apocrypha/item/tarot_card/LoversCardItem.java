@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.item.tarot_card;
 
 import com.rumin.apocrypha.tag.ModEntityTypeTags;
-import com.rumin.apocrypha.util.functions.LookedAtMobFinder;
+import com.rumin.apocrypha.util.functions.LookedAtMob;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -25,7 +25,7 @@ public class LoversCardItem extends Item {
 
         if (!level.isClientSide()) {
             if (player instanceof ServerPlayer serverPlayer) {
-                Mob targetMob = LookedAtMobFinder.findMob(serverPlayer);
+                Mob targetMob = LookedAtMob.findMob(serverPlayer);
                 if (targetMob != null && !targetMob.is(ModEntityTypeTags.IMMUNE_TO_LOVERS_CARD)) {
                     String targetClass = targetMob.getClass().getSimpleName();
                     serverPlayer.entityTags().removeIf(tag->tag.startsWith(PREFIX));

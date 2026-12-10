@@ -110,6 +110,8 @@ public class ModItems {
             p -> new Item(p.axe(ModToolMaterials.SILVER, 6.0F, -3.1F)));
     public static final DeferredItem<Item> SILVER_HOE = ITEMS.registerItem("silver_hoe",
             p -> new Item(p.hoe(ModToolMaterials.SILVER, -2.0F, -1.0F)));
+    public static final DeferredItem<Item> OOZING_SWORD = ITEMS.registerItem("oozing_sword",
+            p -> new OozingSwordItem(p.sword(ToolMaterial.IRON, 3.0F, -2.4F)));
     public static final DeferredItem<Item> SWORD_OF_SHECHEM = ITEMS.registerItem("sword_of_shechem",
             p -> new SwordOfShechemItem(p.sword(ToolMaterial.DIAMOND, 3.0F, -2.4F)));
 
@@ -133,6 +135,8 @@ public class ModItems {
             () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.WAFER).useCooldown(3.0F));
     public static final DeferredItem<Item> ETERNAL_HEART = ITEMS.registerSimpleItem("eternal_heart",
             () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.ETERNAL_HEART).useCooldown(3.0F));
+    public static final DeferredItem<Item> BERSERK_BLOOD_RING =ITEMS.registerSimpleItem("berserk_blood_ring",
+            ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.BERSERK_BLOOD_RING).useCooldown(3.0F));
 
     //    魔法道具
     public static final DeferredItem<Item> SODOM_FIRE_AND_BRIMSTONE = ITEMS.registerItem("sodom_fire_and_brimstone",

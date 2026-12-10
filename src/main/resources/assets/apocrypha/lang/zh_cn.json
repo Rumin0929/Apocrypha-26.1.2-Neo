@@ -27,9 +27,11 @@
 
   "item.apocrypha.wafer":"圣饼",
   "item.apocrypha.eternal_heart": "永恒之心",
+  "item.apocrypha.berserk_blood_ring": "血戒·狂暴",
 
   "effect.apocrypha.wafer":"圣饼",
   "effect.apocrypha.eternal_heart": "永恒之心",
+  "effect.apocrypha.berserk_blood_ring": "血戒·狂暴",
 
   "item.apocrypha.silver_pickaxe": "银镐",
   "item.apocrypha.silver_axe": "银斧",
@@ -45,6 +47,7 @@
   "item.apocrypha.sodom_fire_and_brimstone": "所多玛的硫磺与火",
   "item.apocrypha.prayer": "祷告",
   "item.apocrypha.sword_of_shechem": "示剑",
+  "item.apocrypha.oozing_sword":"渗血剑",
 
   "item.apocrypha.oozing_rotten_flesh": "渗血腐肉",
 

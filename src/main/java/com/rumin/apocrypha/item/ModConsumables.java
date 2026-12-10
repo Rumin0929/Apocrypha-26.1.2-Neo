@@ -126,6 +126,12 @@ public class ModConsumables {
                             new MobEffectInstance(ApocryphaModEffects.ETERNAL_HEART, -1, 0, false, false, false)
                     )
             ).build();
+    public static final Consumable BERSERK_BLOOD_RING =ModConsumables.defaultRelic()
+            .onConsume(
+                    new ApplyStatusEffectsConsumeEffect(
+                            new MobEffectInstance(ApocryphaModEffects.BERSERK_BLOOD_RING,-1,0,false,false,false)
+                    )
+            ).build();
 
 
     public static Consumable.Builder defaultTarot() {

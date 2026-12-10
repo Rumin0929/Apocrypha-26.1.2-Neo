@@ -27,9 +27,11 @@
 
   "item.apocrypha.wafer": "The Wafer",
   "item.apocrypha.eternal_heart": "Heart of Eternity",
+  "item.apocrypha.berserk_blood_ring": "Blood Ring: Berserk",
 
   "effect.apocrypha.wafer": "The Wafer",
   "effect.apocrypha.eternal_heart": "Heart of Eternity",
+  "effect.apocrypha.berserk_blood_ring": "Blood Ring: Berserk",
 
   "item.apocrypha.silver_pickaxe": "Silver Pickaxe",
   "item.apocrypha.silver_axe": "Silver Axe",
@@ -45,6 +47,7 @@
   "item.apocrypha.sodom_fire_and_brimstone": "Sodom's Fire and Brimstone",
   "item.apocrypha.prayer": "Prayer",
   "item.apocrypha.sword_of_shechem": "Sword of Shechem",
+  "item.apocrypha.oozing_sword": "Blood-Oozing Sword",
 
   "item.apocrypha.oozing_rotten_flesh": "Blood-Oozing Rotten Flesh",
 

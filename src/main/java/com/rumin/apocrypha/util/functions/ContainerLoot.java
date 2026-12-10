@@ -9,14 +9,15 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 
-public class ContainerLootPreviewer {
-    private ContainerLootPreviewer() {
+public class ContainerLoot {
+    private ContainerLoot() {
     }
 
     public static SimpleContainer previewLoot(ServerPlayer serverPlayer, RandomizableContainer randomizableContainer) {
@@ -58,5 +59,27 @@ public class ContainerLootPreviewer {
         }
 
         serverPlayer.sendSystemMessage(message);
+    }
+
+    public static void rerollLoot(ServerPlayer serverPlayer, RandomizableContainer targetContainer){
+        if (targetContainer.getLootTable()==null){
+            serverPlayer.sendSystemMessage(Component.literal("这个箱子已经开过了，不能重随").withStyle(ChatFormatting.GRAY));
+            return;
+        }
+
+        ServerLevel serverLevel=(ServerLevel) serverPlayer.level();
+
+        long newSeed=serverLevel.getRandom().nextLong();
+        while (newSeed==0L){
+            newSeed=serverLevel.getRandom().nextLong();
+        }
+
+        targetContainer.setLootTableSeed(newSeed);
+
+        if (targetContainer instanceof BlockEntity blockEntity){
+            blockEntity.setChanged();
+        }
+
+        serverPlayer.sendSystemMessage(Component.literal("箱子的内容已被重置").withStyle(ChatFormatting.GOLD));
     }
 }

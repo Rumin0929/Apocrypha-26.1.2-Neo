@@ -10,8 +10,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LookedAtContainerFinder {
-    private LookedAtContainerFinder() {
+public class LookedAtContainer {
+    private LookedAtContainer() {
     }
 
     public static RandomizableContainer findContainer(ServerPlayer serverPlayer){

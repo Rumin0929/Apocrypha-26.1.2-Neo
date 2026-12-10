@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.item.tarot_card;
 
-import com.rumin.apocrypha.util.functions.ContainerLootReroller;
-import com.rumin.apocrypha.util.functions.LookedAtContainerFinder;
+import com.rumin.apocrypha.util.functions.ContainerLoot;
+import com.rumin.apocrypha.util.functions.LookedAtContainer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,11 +25,11 @@ public class StarCardItem extends Item {
 
         if (!level.isClientSide()){
             if (player instanceof ServerPlayer serverPlayer){
-                RandomizableContainer targetContainer =LookedAtContainerFinder.findContainer(serverPlayer);
+                RandomizableContainer targetContainer = LookedAtContainer.findContainer(serverPlayer);
                 if (targetContainer ==null){
                     serverPlayer.sendSystemMessage(Component.literal("面前没有宝箱").withStyle(ChatFormatting.GRAY));
                 }else {
-                    ContainerLootReroller.rerollLoot(serverPlayer, targetContainer);
+                    ContainerLoot.rerollLoot(serverPlayer, targetContainer);
                     if (targetContainer.getLootTable() != null) {
                         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.RESPAWN_ANCHOR_SET_SPAWN, SoundSource.PLAYERS, 1.0F, 1.0F);
                     }

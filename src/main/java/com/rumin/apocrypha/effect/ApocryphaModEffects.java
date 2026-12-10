@@ -81,6 +81,8 @@ public class ApocryphaModEffects {
                             8.0, AttributeModifier.Operation.ADD_VALUE);
                 }
             });
+    public static final DeferredHolder<MobEffect,MobEffect> BERSERK_BLOOD_RING =
+            EFFECTS.register("berserk_blood_ring",()->new BerserkBloodRingEffect(MobEffectCategory.NEUTRAL,7606302));
 
 
     public static void register(IEventBus bus) {

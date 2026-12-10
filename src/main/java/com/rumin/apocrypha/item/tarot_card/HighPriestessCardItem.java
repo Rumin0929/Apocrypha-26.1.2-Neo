@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.item.tarot_card;
 
-import com.rumin.apocrypha.util.functions.ContainerLootPreviewer;
-import com.rumin.apocrypha.util.functions.LookedAtContainerFinder;
+import com.rumin.apocrypha.util.functions.ContainerLoot;
+import com.rumin.apocrypha.util.functions.LookedAtContainer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,12 +24,12 @@ public class HighPriestessCardItem extends Item {
 
         if (!level.isClientSide()) {
             if ((player instanceof ServerPlayer serverPlayer)) {
-                RandomizableContainer targetContainer = LookedAtContainerFinder.findContainer(serverPlayer);
-                SimpleContainer temporaryContainer = ContainerLootPreviewer.previewLoot(serverPlayer, targetContainer);
+                RandomizableContainer targetContainer = LookedAtContainer.findContainer(serverPlayer);
+                SimpleContainer temporaryContainer = ContainerLoot.previewLoot(serverPlayer, targetContainer);
                 if (temporaryContainer ==null){
                     serverPlayer.sendSystemMessage(Component.literal("这个箱子已经开过了").withStyle(ChatFormatting.GRAY));
                 }else {
-                    ContainerLootPreviewer.sendLoot(serverPlayer, temporaryContainer);
+                    ContainerLoot.sendLoot(serverPlayer, temporaryContainer);
                 }
 
             }

@@ -2,6 +2,7 @@ package com.rumin.apocrypha.effect;
 
 import com.rumin.apocrypha.Apocrypha;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -53,12 +54,19 @@ public class TemperanceEffect extends MobEffect {
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID,"temperance_effect"),
                             Math.min((hungerTime+1)*0.003,8),AttributeModifier.Operation.ADD_VALUE
                     ));
+            Objects.requireNonNull(serverPlayer.getAttribute(Attributes.BLOCK_BREAK_SPEED))
+                    .addOrUpdateTransientModifier(new AttributeModifier(
+                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID,"temperance_effect"),
+                            Math.min((hungerTime+1)*0.0001+1,1.2),AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                    ));
         }
     }
 
-    public static void clear(ServerPlayer serverPlayer){
+    public static void clearModifier(ServerPlayer serverPlayer){
         serverPlayer.entityTags().removeIf(tag->tag.startsWith(PREFIX));
         Objects.requireNonNull(serverPlayer.getAttribute(Attributes.ATTACK_DAMAGE))
+                .removeModifier(Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID,"temperance_effect"));
+        Objects.requireNonNull(serverPlayer.getAttribute(Attributes.BLOCK_BREAK_SPEED))
                 .removeModifier(Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID,"temperance_effect"));
     }
 
@@ -75,7 +83,7 @@ public class TemperanceEffect extends MobEffect {
         MobEffectInstance instance =event.getEffectInstance();
         if (instance==null)return;
         if (instance.getEffect().value()!=ApocryphaModEffects.TEMPERANCE.get())return;
-        TemperanceEffect.clear(serverPlayer);
+        TemperanceEffect.clearModifier(serverPlayer);
     }
 
     @SubscribeEvent
@@ -84,6 +92,6 @@ public class TemperanceEffect extends MobEffect {
         MobEffectInstance instance =event.getEffectInstance();
         if (instance==null)return;
         if (instance.getEffect().value()!=ApocryphaModEffects.TEMPERANCE.get())return;
-        TemperanceEffect.clear(serverPlayer);
+        TemperanceEffect.clearModifier(serverPlayer);
     }
 }
