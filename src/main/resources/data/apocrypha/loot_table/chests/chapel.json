@@ -4,9 +4,7 @@
     {
       "rolls": {"type": "minecraft:uniform","min": 6,"max": 8},
       "bonus_rolls": 1,
-      "functions": [
-        { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 1, "max": 3 } }
-      ],
+      "modifier": { "type": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 1, "max": 3 } },
       "entries": [
         {"type": "minecraft:item","name": "minecraft:paper","weight": 10,"quality": -1},
         {"type": "minecraft:item","name": "minecraft:book","weight": 10,"quality": -1},
@@ -23,9 +21,7 @@
     {
       "rolls": {"type": "minecraft:uniform","min": 2,"max": 4},
       "bonus_rolls": 0.8,
-      "functions": [
-        {"function": "minecraft:set_count","count": {"type":"minecraft:uniform","min": 1,"max": 2 } }
-      ],
+      "modifier": {"type": "minecraft:set_count","count": {"type":"minecraft:uniform","min": 1,"max": 2 } },
       "entries": [
         {"type": "minecraft:item","name": "apocrypha:tarot/hierophant_card","weight": 10},
         {"type": "minecraft:item","name": "apocrypha:tarot/high_priestess_card","weight": 10},
@@ -38,9 +34,7 @@
     {
       "rolls": 0,
       "bonus_rolls": 0.5,
-      "conditions":[
-        {"condition":"minecraft:random_chance","chance": 0.4 }
-      ],
+      "condition":{"type":"minecraft:random_chance","chance": 0.4 },
       "entries": [
         {"type": "minecraft:item","name": "apocrypha:tarot/hierophant_card","weight": 10},
         {"type": "minecraft:item","name": "apocrypha:tarot/high_priestess_card","weight": 10},
@@ -50,13 +44,12 @@
     {
       "rolls": 1,
       "bonus_rolls": 1,
-      "conditions":[
-        {"condition":"minecraft:random_chance","chance": 0.1 }
-      ],
+      "condition":{"type":"minecraft:random_chance","chance": 0.2 },
       "entries": [
         {"type": "minecraft:item","name": "apocrypha:wafer","weight": 1},
-        {"type": "minecraft:item","name": "apocrypha:eternal_heart","weight": 100},
-        {"type": "minecraft:empty","weight": 99,"quality": -1}
+        {"type": "minecraft:item","name": "apocrypha:eternal_heart","weight": 10},
+        {"type": "minecraft:item","name": "apocrypha:prayer","weight": 5},
+        {"type": "minecraft:empty","weight": 24,"quality": -1}
       ]
     }
   ],

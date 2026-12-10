@@ -5,9 +5,9 @@
       "rolls": {"type": "minecraft:uniform","min": 7,"max": 15},
       "entries": [
         {"type": "minecraft:item","name": "minecraft:rotten_flesh","weight": 8,"quality": -1,
-         "functions": [{"function": "minecraft:set_count","count":{ "type":"minecraft:uniform","min": 2,"max": 4 }}]},
+         "modifier": {"type": "minecraft:set_count","count":{ "type":"minecraft:uniform","min": 2,"max": 4 }}},
         {"type": "minecraft:item","name": "minecraft:green_candle","weight": 5,
-          "functions": [{"function": "minecraft:set_count","count":{ "type":"minecraft:uniform","min": 1,"max": 3 }}]},
+          "modifier": {"type": "minecraft:set_count","count":{ "type":"minecraft:uniform","min": 1,"max": 3 }}},
         {"type": "minecraft:item","name": "minecraft:copper_ingot","weight": 5},
         {"type": "minecraft:item","name": "minecraft:paper","weight": 5},
         {"type": "minecraft:item","name": "minecraft:diamond","weight": 3},
@@ -16,9 +16,7 @@
     },
     {
       "rolls": {"type": "minecraft:uniform","min": 1,"max": 3},
-      "functions": [
-        {"function":"minecraft:set_damage","damage": {"type":"minecraft:uniform","min":0.5,"max": 0.9 }}
-    ],
+      "modifier": {"type":"minecraft:set_damage","damage": {"type":"minecraft:uniform","min":0.5,"max": 0.9 }},
       "entries": [
         {"type": "minecraft:item","name": "minecraft:chainmail_helmet"},
         {"type": "minecraft:item","name": "minecraft:chainmail_chestplate"},
@@ -38,13 +36,13 @@
     {
       "rolls": 1,
       "bonus_rolls": 1,
-      "conditions": [
-        {"condition":"minecraft:random_chance","chance": 0.4}
-      ],
+      "condition": {"type":"minecraft:random_chance","chance": 0.4},
       "entries": [
-        {"type": "minecraft:item","name": "minecraft:enchanted_golden_apple","weight": 1},
-        {"type": "minecraft:item","name": "minecraft:diamond_block","weight": 1},
-        {"type": "minecraft:item","name": "minecraft:gold_block","weight": 2}
+        {"type": "minecraft:item","name": "minecraft:enchanted_golden_apple","weight": 2},
+        {"type": "minecraft:item","name": "minecraft:diamond_block","weight": 2},
+        {"type": "minecraft:item","name": "minecraft:gold_block","weight": 5},
+        {"type": "minecraft:item","name": "apocrypha:sword_of_shechem","weight": 1},
+        {"type": "minecraft:item","name": "apocrypha:sodom_fire_and_brimstone","weight": 1}
       ]
     }
   ],
