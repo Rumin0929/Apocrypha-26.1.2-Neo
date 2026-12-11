@@ -116,6 +116,7 @@ public class Apocrypha {
             event.accept(ModItems.WHITE_KEY);
             event.accept(ModItems.SODOM_FIRE_AND_BRIMSTONE);
             event.accept(ModItems.PRAYER);
+            event.accept(ModItems.ECHO_STAFF);
             event.accept(ModItems.SWORD_OF_SHECHEM);
             event.accept(ModItems.OOZING_SWORD);
         }

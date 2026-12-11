@@ -4,10 +4,12 @@ import com.rumin.apocrypha.sounds.ModSoundEvents;
 import com.rumin.apocrypha.util.CurrentExperiencePoints;
 import com.rumin.apocrypha.util.functions.RainFireAndBrimstone;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -45,8 +47,8 @@ public class SodomFireAndBrimstoneItem extends Item {
     }
 
     @Override
-    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        if (!(entity instanceof Player player)) return stack;
+    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
+        if (!(user instanceof Player player)) return stack;
         if (level.isClientSide()) return stack;
         if (CurrentExperiencePoints.get(player) < EXPERIENCE_COST) return stack;
 

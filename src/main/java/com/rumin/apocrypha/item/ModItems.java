@@ -151,6 +151,9 @@ public class ModItems {
     public static final DeferredItem<Item> PRAYER = ITEMS.registerItem("prayer",
             PrayerItem::new,
             props -> props.stacksTo(1).component(DataComponents.USE_EFFECTS, new UseEffects(false, true, 1.0F)));
+    public static final DeferredItem<Item> ECHO_STAFF =ITEMS.registerItem("echo_staff",
+            EchoStaffItem::new,
+            props->props.durability(350));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
