@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:diamond",
+    "X": "minecraft:echo_shard"
+  },
+  "pattern": [
+    " X#",
+    " XX",
+    "X  "
+  ],
+  "result": {
+    "id": "apocrypha:echo_staff"
+  }
+}

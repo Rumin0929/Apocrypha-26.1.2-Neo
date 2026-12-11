@@ -13,8 +13,8 @@ public enum LookedAtMob {
 
     private final double FIND_RADIUS;
 
-    LookedAtMob(double FIND_RANGE) {
-        this.FIND_RADIUS = FIND_RANGE;
+    LookedAtMob(double FIND_RADIUS) {
+        this.FIND_RADIUS = FIND_RADIUS;
     }
 
     public Mob findMob(ServerPlayer serverPlayer) {
