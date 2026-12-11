@@ -61,7 +61,8 @@ public class EchoStaffItem extends Item {
         if (level.isClientSide()) return stack;
         if (CurrentExperiencePoints.get(serverPlayer) < EXPERIENCE_COST) return stack;
 
-        Mob target = LookedAtMob.findMob(serverPlayer);
+        LookedAtMob lookedAtMob = LookedAtMob.ECHO_STAFF;
+        Mob target = lookedAtMob.findMob(serverPlayer);
         if (target == null) return stack;
         serverPlayer.giveExperiencePoints(-EXPERIENCE_COST);
 
@@ -79,7 +80,7 @@ public class EchoStaffItem extends Item {
                 ));
         target.hurtServer((ServerLevel) level, new DamageSource(type, serverPlayer), 13);
         level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 1.0F, 1.0F);
-        sendParticles((ServerLevel) level,serverPlayer,target);
+        sendParticles((ServerLevel) level, serverPlayer, target);
 
         stack.hurtAndBreak(1, serverPlayer, serverPlayer.getUsedItemHand());
         return stack;
@@ -92,7 +93,7 @@ public class EchoStaffItem extends Item {
 
         for (int i = 1; i < distance; i++) {
             Vec3 position = source.add(direction.scale(i));
-            serverLevel.sendParticles(ParticleTypes.SONIC_BOOM,position.x,position.y,position.z,1,0,0,0,0);
+            serverLevel.sendParticles(ParticleTypes.SONIC_BOOM, position.x, position.y, position.z, 1, 0, 0, 0, 0);
         }
     }
 }

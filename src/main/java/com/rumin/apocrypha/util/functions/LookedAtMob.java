@@ -7,11 +7,19 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-public class LookedAtMob {
+public enum LookedAtMob {
+    LOVERS_CARD(12),
+    ECHO_STAFF(30);
 
-    public static Mob findMob(ServerPlayer serverPlayer) {
+    private final double FIND_RADIUS;
+
+    LookedAtMob(double FIND_RANGE) {
+        this.FIND_RADIUS = FIND_RANGE;
+    }
+
+    public Mob findMob(ServerPlayer serverPlayer) {
         ServerLevel serverLevel = serverPlayer.level();
-        List<Mob> nearbyMobs = serverLevel.getEntitiesOfClass(Mob.class, serverPlayer.getBoundingBox().inflate(12));
+        List<Mob> nearbyMobs = serverLevel.getEntitiesOfClass(Mob.class, serverPlayer.getBoundingBox().inflate(FIND_RADIUS));
 
         Vec3 lookDirection = serverPlayer.getLookAngle();
         Vec3 eyePosition = serverPlayer.getEyePosition();

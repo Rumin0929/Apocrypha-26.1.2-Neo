@@ -24,9 +24,10 @@ public class JudgementCardItem extends Item {
 
         if (!level.isClientSide()) {
             ServerLevel serverLevel =(ServerLevel) level;
-            List<BlockPos> blockPosList =RainFireAndBrimstone.selectTarget(serverLevel,player,12);
+            RainFireAndBrimstone rainFireAndBrimstone =RainFireAndBrimstone.JUDGEMENT_CARD;
+            List<BlockPos> blockPosList =rainFireAndBrimstone.selectTarget(serverLevel,player);
             for (BlockPos blockPos:blockPosList){
-                RainFireAndBrimstone.destroyTarget(blockPos,serverLevel,player,60.0F);
+                rainFireAndBrimstone.destroyTarget(blockPos,serverLevel,player);
             }
             level.playSound(null,player.getX(),player.getY(),player.getZ(), ModSoundEvents.FIRE_AND_BRIMSTONE, SoundSource.PLAYERS,1.0F,1.0F);
         }

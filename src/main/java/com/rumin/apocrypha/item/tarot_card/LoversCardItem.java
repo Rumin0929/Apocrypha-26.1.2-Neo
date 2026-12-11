@@ -25,7 +25,8 @@ public class LoversCardItem extends Item {
 
         if (!level.isClientSide()) {
             if (player instanceof ServerPlayer serverPlayer) {
-                Mob targetMob = LookedAtMob.findMob(serverPlayer);
+                LookedAtMob lookedAtMob =LookedAtMob.LOVERS_CARD;
+                Mob targetMob = lookedAtMob.findMob(serverPlayer);
                 if (targetMob != null && !targetMob.is(ModEntityTypeTags.IMMUNE_TO_LOVERS_CARD)) {
                     String targetClass = targetMob.getClass().getSimpleName();
                     serverPlayer.entityTags().removeIf(tag->tag.startsWith(PREFIX));

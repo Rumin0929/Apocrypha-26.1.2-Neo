@@ -17,12 +17,26 @@ import net.minecraft.world.phys.AABB;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RainFireAndBrimstone {
+public enum RainFireAndBrimstone {
+    JUDGEMENT_CARD(12,4,7,60),
+    SODOM_FIRE_AND_BRIMSTONE(12,4,7,11);
 
-    public static List<BlockPos> selectTarget(ServerLevel serverLevel, Player player, double selectRange) {
+    RainFireAndBrimstone(double selectRange, int selectCountOrigin, int selectCountBound, float damage) {
+        this.SELECT_RADIUS = selectRange;
+        this.SELECT_COUNT_ORIGIN = selectCountOrigin;
+        this.SELECT_COUNT_BOUND = selectCountBound;
+        this.DAMAGE = damage;
+    }
+
+    private final double SELECT_RADIUS;
+    private final int SELECT_COUNT_ORIGIN;
+    private final int SELECT_COUNT_BOUND;
+    private final float DAMAGE;
+
+    public List<BlockPos> selectTarget(ServerLevel serverLevel, Player player) {
         List<BlockPos> blockPosList = new ArrayList<>();
-        int count = player.getRandom().nextInt(4, 7);
-        List<Mob> mobs = serverLevel.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(selectRange));
+        int count = player.getRandom().nextInt(SELECT_COUNT_ORIGIN, SELECT_COUNT_BOUND);
+        List<Mob> mobs = serverLevel.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(SELECT_RADIUS));
         int size = mobs.size();
         if (size < count) {
             count = size;
@@ -48,7 +62,7 @@ public class RainFireAndBrimstone {
         return blockPosList;
     }
 
-    public static void destroyTarget(BlockPos centerPosition, ServerLevel serverLevel, Player player,float damage) {
+    public void destroyTarget(BlockPos centerPosition, ServerLevel serverLevel, Player player) {
         AABB column = new AABB(
                 centerPosition.getX() - 1, serverLevel.getMinY(), centerPosition.getZ() - 1,
                 centerPosition.getX() + 2, serverLevel.getMaxY() + 1, centerPosition.getZ() + 2
@@ -63,7 +77,7 @@ public class RainFireAndBrimstone {
 
         List<Mob> mobs = serverLevel.getEntitiesOfClass(Mob.class, column);
         for (Mob mob : mobs) {
-            mob.hurtServer(serverLevel, new DamageSource(type, player), damage);
+            mob.hurtServer(serverLevel, new DamageSource(type, player), DAMAGE);
         }
 
         for (int i = 0; i < 8; i++) {

@@ -114,9 +114,7 @@ public class ModConsumables {
 
 
 //    圣遗物
-    public static final Consumable WAFER = ModConsumables.defaultRelic().build();
-    public static final Consumable ETERNAL_HEART = ModConsumables.defaultRelic().build();
-    public static final Consumable BERSERK_BLOOD_RING = ModConsumables.defaultRelic().build();
+    public static final Consumable RELIC = ModConsumables.defaultRelic().build();
 
 
     public static Consumable.Builder defaultTarot() {

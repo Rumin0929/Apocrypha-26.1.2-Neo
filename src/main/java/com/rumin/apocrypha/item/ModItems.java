@@ -136,13 +136,13 @@ public class ModItems {
     //    圣遗物
     public static final DeferredItem<Item> WAFER = ITEMS.registerItem("wafer",
             WaferItem::new,
-            props->props.component(DataComponents.CONSUMABLE, ModConsumables.WAFER).useCooldown(3.0F));
+            props->props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC).useCooldown(3.0F));
     public static final DeferredItem<Item> ETERNAL_HEART = ITEMS.registerItem("eternal_heart",
             EternalHeartItem::new,
-            props->props.component(DataComponents.CONSUMABLE, ModConsumables.ETERNAL_HEART).useCooldown(3.0F));
+            props->props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC).useCooldown(3.0F));
     public static final DeferredItem<Item> BERSERK_BLOOD_RING =ITEMS.registerItem("berserk_blood_ring",
             BerserkBloodRingItem::new,
-            props->props.component(DataComponents.CONSUMABLE,ModConsumables.BERSERK_BLOOD_RING).useCooldown(3.0F));
+            props->props.component(DataComponents.CONSUMABLE,ModConsumables.RELIC).useCooldown(3.0F));
 
     //    魔法道具
     public static final DeferredItem<Item> SODOM_FIRE_AND_BRIMSTONE = ITEMS.registerItem("sodom_fire_and_brimstone",
