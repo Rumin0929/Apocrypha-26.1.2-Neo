@@ -2,6 +2,7 @@ package com.rumin.apocrypha.effect;
 
 import com.rumin.apocrypha.sounds.ModSoundEvents;
 import com.rumin.apocrypha.tag.ModDamageTypeTags;
+import com.rumin.apocrypha.util.IrremovableEffect;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
@@ -31,7 +32,7 @@ public class WaferEffect extends MobEffect {
             serverPlayer.addEffect(new MobEffectInstance(ApocryphaModEffects.INVULNERABILITY, 20, 0));
             Level level = serverPlayer.level();
             level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), ModSoundEvents.SHIELD_BROKE, SoundSource.PLAYERS, 1.0F, 1.0F);
-            ApocryphaModEffects.removeIrremovable(serverPlayer, ApocryphaModEffects.WAFER);
+            IrremovableEffect.remove(serverPlayer, ApocryphaModEffects.WAFER);
         }
     }
 

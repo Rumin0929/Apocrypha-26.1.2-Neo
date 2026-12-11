@@ -28,13 +28,15 @@ public class SwordOfShechemItem extends Item {
         super(properties);
     }
 
+    private static final double SPLASH_RADIUS = 3;
+
     @Override
     public void hurtEnemy(ItemStack stack, LivingEntity victim, LivingEntity attacker) {
         if (victim.hasEffect(ApocryphaModEffects.SHECHEM_CURSE)) {
             if (!attacker.level().isClientSide()) {
                 ServerLevel serverLevel = (ServerLevel) attacker.level();
                 List<Mob> mobs = serverLevel.getEntitiesOfClass(
-                        Mob.class, victim.getBoundingBox().inflate(3)
+                        Mob.class, victim.getBoundingBox().inflate(SPLASH_RADIUS)
                 );
                 Holder<DamageType> type = serverLevel.registryAccess()
                         .lookupOrThrow(Registries.DAMAGE_TYPE)
@@ -63,6 +65,6 @@ public class SwordOfShechemItem extends Item {
         if (!event.getEntity().getMainHandItem().is(ModItems.SWORD_OF_SHECHEM)) return;
         if (!(event.getSource().getEntity() instanceof LivingEntity livingEntity)) return;
         livingEntity.addEffect(new MobEffectInstance(ApocryphaModEffects.SHECHEM_CURSE, 200, 0));
-        livingEntity.setData(ModAttachments.SHECHEM_CURSED,true);
+        livingEntity.setData(ModAttachments.SHECHEM_CURSED, true);
     }
 }

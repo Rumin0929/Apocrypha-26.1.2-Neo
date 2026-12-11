@@ -1,25 +1,16 @@
 package com.rumin.apocrypha.effect;
 
 import com.rumin.apocrypha.Apocrypha;
-import com.rumin.apocrypha.tag.ModEffectTags;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
 
 @EventBusSubscriber(modid = Apocrypha.MOD_ID)
 public class ApocryphaModEffects {
@@ -50,7 +41,7 @@ public class ApocryphaModEffects {
             EFFECTS.register("hanged_man", () -> new MobEffect(MobEffectCategory.NEUTRAL, 11111625) {
                 {
                     addAttributeModifier(Attributes.GRAVITY,
-                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.antigravity"),
+                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.hanged_man"),
                             -0.08, AttributeModifier.Operation.ADD_VALUE);
                 }
             });
@@ -89,31 +80,5 @@ public class ApocryphaModEffects {
         EFFECTS.register(bus);
     }
 
-    private static final Set<UUID> BYPASS = new HashSet<>();
 
-    public static void removeIrremovable(LivingEntity entity, Holder<MobEffect> effect) {
-        BYPASS.add(entity.getUUID());
-        try {
-            entity.removeEffect(effect);
-        } finally {
-            BYPASS.remove(entity.getUUID());
-        }
-    }
-
-    public static void removeAllIrremovable(LivingEntity entity) {
-        BYPASS.add(entity.getUUID());
-        try {
-            entity.removeAllEffects();
-        } finally {
-            BYPASS.remove(entity.getUUID());
-        }
-    }
-
-    @SubscribeEvent
-    public static void keepEffect(MobEffectEvent.Remove event) {
-        if (BYPASS.contains(event.getEntity().getUUID())) return;
-        if (event.getEffect().is(ModEffectTags.IRREMOVABLE)) {
-            event.setCanceled(true);
-        }
-    }
 }
