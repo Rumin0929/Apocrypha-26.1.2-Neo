@@ -1,6 +1,7 @@
 package com.rumin.apocrypha.entity;
 
 import com.rumin.apocrypha.Apocrypha;
+import com.rumin.apocrypha.entity.sculk.EchoSpider;
 import com.rumin.apocrypha.entity.sculk.SculkSkeleton;
 import com.rumin.apocrypha.entity.sculk.SculkZombie;
 import net.minecraft.core.registries.Registries;
@@ -12,6 +13,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.monster.skeleton.Skeleton;
+import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.IEventBus;
@@ -48,6 +50,11 @@ public class ModEntities {
                     .of(SculkSkeleton::new,MobCategory.MONSTER)
                     .sized(0.6F,1.99F)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE,id)));
+    public static final DeferredHolder<EntityType<?>,EntityType<EchoSpider>> ECHO_SPIDER =
+            ENTITIES.register("echo_spider",id->EntityType.Builder
+                    .of(EchoSpider::new,MobCategory.MONSTER)
+                    .sized(1.4F,0.9F)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE,id)));
 
 
     public static void register(IEventBus bus) {
@@ -68,6 +75,11 @@ public class ModEntities {
         event.put(SCULK_SKELETON.get(), Skeleton.createAttributes()
                 .add(Attributes.ATTACK_DAMAGE,5)
                 .add(Attributes.ARMOR,2)
+                .build());
+        event.put(ECHO_SPIDER.get(), Spider.createAttributes()
+                .add(Attributes.MAX_HEALTH,18)
+                .add(Attributes.ARMOR,4)
+                .add(Attributes.MOVEMENT_SPEED,0.4F)
                 .build());
     }
 

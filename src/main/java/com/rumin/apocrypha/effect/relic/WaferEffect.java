@@ -1,5 +1,6 @@
-package com.rumin.apocrypha.effect;
+package com.rumin.apocrypha.effect.relic;
 
+import com.rumin.apocrypha.effect.ApocryphaModEffects;
 import com.rumin.apocrypha.sounds.ModSoundEvents;
 import com.rumin.apocrypha.tag.ModDamageTypeTags;
 import com.rumin.apocrypha.util.IrremovableEffect;

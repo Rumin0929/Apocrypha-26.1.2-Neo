@@ -1,6 +1,7 @@
 package com.rumin.apocrypha;
 
 import com.rumin.apocrypha.client.BloodsuckingZombieRenderer;
+import com.rumin.apocrypha.client.EchoSpiderRenderer;
 import com.rumin.apocrypha.client.SculkSkeletonRenderer;
 import com.rumin.apocrypha.client.SculkZombieRenderer;
 import com.rumin.apocrypha.entity.ModEntities;
@@ -30,6 +31,7 @@ public class ApocryphaClient {
         ENTITY_RENDERERS.registerRenderer(ModEntities.MINION_VEX,VexRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.SCULK_ZOMBIE, SculkZombieRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.SCULK_SKELETON, SculkSkeletonRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntities.ECHO_SPIDER, EchoSpiderRenderer::new);
     }
 
     public ApocryphaClient(IEventBus modEventBus, ModContainer container) {

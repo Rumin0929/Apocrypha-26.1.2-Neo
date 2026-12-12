@@ -21,8 +21,8 @@ public enum RainFireAndBrimstone {
     JUDGEMENT_CARD(12,4,7,60),
     SODOM_FIRE_AND_BRIMSTONE(12,4,7,11);
 
-    RainFireAndBrimstone(double selectRange, int selectCountOrigin, int selectCountBound, float damage) {
-        this.SELECT_RADIUS = selectRange;
+    RainFireAndBrimstone(double selectRadius, int selectCountOrigin, int selectCountBound, float damage) {
+        this.SELECT_RADIUS = selectRadius;
         this.SELECT_COUNT_ORIGIN = selectCountOrigin;
         this.SELECT_COUNT_BOUND = selectCountBound;
         this.DAMAGE = damage;

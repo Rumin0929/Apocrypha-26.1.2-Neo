@@ -1,6 +1,8 @@
 package com.rumin.apocrypha.effect;
 
 import com.rumin.apocrypha.Apocrypha;
+import com.rumin.apocrypha.effect.relic.BerserkBloodRingEffect;
+import com.rumin.apocrypha.effect.relic.WaferEffect;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;

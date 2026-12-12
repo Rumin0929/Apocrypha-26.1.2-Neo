@@ -75,13 +75,7 @@ public class EchoStaffItem extends Item {
             return stack;
         }
 
-        Holder<DamageType> type = level.registryAccess()
-                .lookupOrThrow(Registries.DAMAGE_TYPE)
-                .getOrThrow(ResourceKey.create(
-                        Registries.DAMAGE_TYPE,
-                        Identifier.fromNamespaceAndPath("minecraft", "sonic_boom")
-                ));
-        target.hurtServer((ServerLevel) level, new DamageSource(type, serverPlayer), 7);
+        target.hurtServer((ServerLevel) level, level.damageSources().sonicBoom(serverPlayer), 7);
 
         List<Mob> mobs = level.getEntitiesOfClass(Mob.class, target.getBoundingBox().inflate(4));
         for (Mob mob : mobs) {

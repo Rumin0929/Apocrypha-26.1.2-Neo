@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:echo_shard",
+    "X": "minecraft:goat_horn",
+    "$": "minecraft:sculk_shrieker"
+  },
+  "pattern": [
+    " $ ",
+    "#X#",
+    " # "
+  ],
+  "result": {
+    "id": "apocrypha:shriek_horn"
+  }
+}

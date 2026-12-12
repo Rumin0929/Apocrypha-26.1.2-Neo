@@ -1,19 +1,13 @@
 package com.rumin.apocrypha.item;
 
 import com.rumin.apocrypha.util.CurrentExperiencePoints;
-import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -59,15 +53,10 @@ public class ShriekHornItem extends Item {
         if (level.isClientSide()) return stack;
         if (CurrentExperiencePoints.get(serverPlayer) < EXPERIENCE_COST) return stack;
 
-        Holder<DamageType> type = level.registryAccess()
-                .lookupOrThrow(Registries.DAMAGE_TYPE)
-                .getOrThrow(ResourceKey.create(
-                        Registries.DAMAGE_TYPE,
-                        Identifier.fromNamespaceAndPath("minecraft", "sonic_boom")
-                ));
         List<Mob> mobs = level.getEntitiesOfClass(Mob.class, serverPlayer.getBoundingBox().inflate(5));
         for (Mob mob : mobs) {
-            mob.hurtServer((ServerLevel) level, new DamageSource(type, serverPlayer), 3);
+            mob.hurtServer((ServerLevel) level, level.damageSources().sonicBoom(serverPlayer), 3);
+
             double knockbackVertical = 0.3 * (1 - mob.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
             double knockbackHorizonal = 4 * (1 - mob.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
             Vec3 direction = mob.getBoundingBox().getCenter().subtract(serverPlayer.getBoundingBox().getCenter());
@@ -75,18 +64,19 @@ public class ShriekHornItem extends Item {
             direction = direction.normalize();
             mob.push(direction.x * knockbackHorizonal, direction.y * knockbackVertical, direction.z * knockbackHorizonal);
         }
-        sendParticles((ServerLevel) level,serverPlayer);
-        level.playSound(null,serverPlayer.getX(),serverPlayer.getY(),serverPlayer.getZ(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.PLAYERS,1.0F,1.0F);
+
+        sendParticles((ServerLevel) level, serverPlayer);
+        level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.PLAYERS, 1.0F, 1.0F);
 
         serverPlayer.giveExperiencePoints(-EXPERIENCE_COST);
-        stack.hurtAndBreak(1,serverPlayer,serverPlayer.getUsedItemHand());
+        stack.hurtAndBreak(1, serverPlayer, serverPlayer.getUsedItemHand());
         return stack;
     }
 
-    private static void sendParticles(ServerLevel serverLevel,ServerPlayer serverPlayer){
+    private static void sendParticles(ServerLevel serverLevel, ServerPlayer serverPlayer) {
         serverLevel.sendParticles(ParticleTypes.SCULK_SOUL,
-                serverPlayer.getX(),serverPlayer.getY()+0.7,serverPlayer.getZ(),
-                35,1.5,0.4,1.5,0.03);
+                serverPlayer.getX(), serverPlayer.getY() + 0.7, serverPlayer.getZ(),
+                35, 1.5, 0.4, 1.5, 0.03);
     }
 
 }

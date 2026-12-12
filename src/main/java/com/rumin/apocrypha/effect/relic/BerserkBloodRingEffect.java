@@ -1,6 +1,7 @@
-package com.rumin.apocrypha.effect;
+package com.rumin.apocrypha.effect.relic;
 
 import com.rumin.apocrypha.Apocrypha;
+import com.rumin.apocrypha.effect.ApocryphaModEffects;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
