@@ -1,4 +1,4 @@
-package com.rumin.apocrypha.entity;
+package com.rumin.apocrypha.entity.sculk;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.zombie.Zombie;

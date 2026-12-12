@@ -4,8 +4,6 @@ import com.rumin.apocrypha.client.BloodsuckingZombieRenderer;
 import com.rumin.apocrypha.client.SculkSkeletonRenderer;
 import com.rumin.apocrypha.client.SculkZombieRenderer;
 import com.rumin.apocrypha.entity.ModEntities;
-import com.rumin.apocrypha.entity.SculkSkeleton;
-import com.rumin.apocrypha.item.ModItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.VexRenderer;
 import net.neoforged.api.distmarker.Dist;

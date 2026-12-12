@@ -1,6 +1,8 @@
 package com.rumin.apocrypha.entity;
 
 import com.rumin.apocrypha.Apocrypha;
+import com.rumin.apocrypha.entity.sculk.SculkSkeleton;
+import com.rumin.apocrypha.entity.sculk.SculkZombie;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
