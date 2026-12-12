@@ -2,8 +2,8 @@
   "type": "minecraft:entity",
   "pools": [
     {
-      "rolls": 1.0,
-      "bonus_rolls": 0.0,
+      "rolls": 1,
+      "bonus_rolls": 0,
       "entries": [
         {"type": "minecraft:item", "name": "apocrypha:oozing_rotten_flesh",
           "modifier": [
@@ -13,6 +13,23 @@
               "count": { "type": "minecraft:uniform", "min": 0, "max": 1 }}
           ]
         }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0.5,
+      "condition": {"type": "minecraft:all_of", "terms": [
+          {"type": "minecraft:killed_by_player"},
+          {"type": "minecraft:random_chance_with_enchanted_bonus",
+            "enchanted_chance": {"type": "minecraft:linear",
+              "base": 0.025, "per_level_above_first": 0.01},
+            "enchantment": "minecraft:looting",
+            "unenchanted_chance": 0.015
+          }
+        ]
+      },
+      "entries": [
+        {"type": "minecraft:item","name": "apocrypha:berserk_blood_ring"}
       ]
     }
   ],

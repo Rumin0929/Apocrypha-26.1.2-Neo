@@ -47,6 +47,7 @@
   "item.apocrypha.sodom_fire_and_brimstone": "所多玛的硫磺与火",
   "item.apocrypha.prayer": "祷告",
   "item.apocrypha.echo_staff":"回响法杖",
+  "item.apocrypha.shriek_horn": "尖啸号角",
   "item.apocrypha.sword_of_shechem": "示剑",
   "item.apocrypha.oozing_sword":"渗血剑",
 
@@ -57,6 +58,8 @@
   "item.apocrypha.silver_ingot":"银锭",
 
   "item.apocrypha.bloodsucking_zombie_spawn_egg": "吸血僵尸刷怪蛋",
+  "item.apocrypha.sculk_zombie_spawn_egg": "幽匿僵尸刷怪蛋",
+  "item.apocrypha.sculk_skeleton_spawn_egg": "幽匿骷髅刷怪蛋",
 
   "block.apocrypha.silver_block":"银块",
   "block.apocrypha.silver_ore":"银矿石",
@@ -75,6 +78,8 @@
 
   "entity.apocrypha.bloodsucking_zombie": "吸血僵尸",
   "entity.apocrypha.minion_vex": "仆从恼鬼",
+  "entity.apocrypha.sculk_zombie": "幽匿僵尸",
+  "entity.apocrypha.sculk_skeleton": "幽匿骷髅",
 
   "enchantment.apocrypha.fool_upright": "愚者",
 

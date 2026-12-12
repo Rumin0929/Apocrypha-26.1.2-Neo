@@ -11,7 +11,6 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.UseEffects;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -131,18 +130,22 @@ public class ModItems {
     //    刷怪蛋
     public static final DeferredItem<Item> BLOODSUCKING_ZOMBIE_SPAWN_EGG = ITEMS.registerItem("bloodsucking_zombie_spawn_egg",
             p -> new SpawnEggItem(p.spawns(ModEntities.BLOODSUCKING_ZOMBIE.get())));
+    public static final DeferredItem<Item> SCULK_ZOMBIE_SPAWN_EGG = ITEMS.registerItem("sculk_zombie_spawn_egg",
+            p -> new SpawnEggItem(p.spawns(ModEntities.SCULK_ZOMBIE.get())));
+    public static final DeferredItem<Item> SCULK_SKELETON_SPAWN_EGG =ITEMS.registerItem("sculk_skeleton_spawn_egg",
+            p->new SpawnEggItem(p.spawns(ModEntities.SCULK_SKELETON.get())));
 
 
     //    圣遗物
     public static final DeferredItem<Item> WAFER = ITEMS.registerItem("wafer",
             WaferItem::new,
-            props->props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC).useCooldown(3.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC).useCooldown(3.0F));
     public static final DeferredItem<Item> ETERNAL_HEART = ITEMS.registerItem("eternal_heart",
             EternalHeartItem::new,
-            props->props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC).useCooldown(3.0F));
-    public static final DeferredItem<Item> BERSERK_BLOOD_RING =ITEMS.registerItem("berserk_blood_ring",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC).useCooldown(3.0F));
+    public static final DeferredItem<Item> BERSERK_BLOOD_RING = ITEMS.registerItem("berserk_blood_ring",
             BerserkBloodRingItem::new,
-            props->props.component(DataComponents.CONSUMABLE,ModConsumables.RELIC).useCooldown(3.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC).useCooldown(3.0F));
 
     //    魔法道具
     public static final DeferredItem<Item> SODOM_FIRE_AND_BRIMSTONE = ITEMS.registerItem("sodom_fire_and_brimstone",
@@ -151,9 +154,12 @@ public class ModItems {
     public static final DeferredItem<Item> PRAYER = ITEMS.registerItem("prayer",
             PrayerItem::new,
             props -> props.stacksTo(1).component(DataComponents.USE_EFFECTS, new UseEffects(false, true, 1.0F)));
-    public static final DeferredItem<Item> ECHO_STAFF =ITEMS.registerItem("echo_staff",
+    public static final DeferredItem<Item> ECHO_STAFF = ITEMS.registerItem("echo_staff",
             EchoStaffItem::new,
-            props->props.durability(350));
+            props -> props.durability(350));
+    public static final DeferredItem<Item> SHRIEK_HORN = ITEMS.registerItem("shriek_horn",
+            ShriekHornItem::new,
+            props -> props.durability(350).useCooldown(2.0F));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

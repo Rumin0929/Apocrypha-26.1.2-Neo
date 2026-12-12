@@ -9,6 +9,7 @@ import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Vex;
+import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.IEventBus;
@@ -35,6 +36,16 @@ public class ModEntities {
                     .fireImmune()
                     .sized(0.4F, 0.8F)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
+    public static final DeferredHolder<EntityType<?>,EntityType<SculkZombie>> SCULK_ZOMBIE =
+            ENTITIES.register("sculk_zombie",id->EntityType.Builder
+                    .of(SculkZombie::new,MobCategory.MONSTER)
+                    .sized(0.6F,1.95F)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE,id)));
+    public static final DeferredHolder<EntityType<?>,EntityType<SculkSkeleton>> SCULK_SKELETON =
+            ENTITIES.register("sculk_skeleton",id->EntityType.Builder
+                    .of(SculkSkeleton::new,MobCategory.MONSTER)
+                    .sized(0.6F,1.99F)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE,id)));
 
 
     public static void register(IEventBus bus) {
@@ -47,6 +58,15 @@ public class ModEntities {
                 .add(Attributes.ATTACK_DAMAGE, 4)
                 .build());
         event.put(MINION_VEX.get(), Vex.createAttributes().build());
+        event.put(SCULK_ZOMBIE.get(),Zombie.createAttributes()
+                .add(Attributes.ATTACK_DAMAGE,5)
+                .add(Attributes.MAX_HEALTH,28)
+                .add(Attributes.ARMOR,8)
+                .build());
+        event.put(SCULK_SKELETON.get(), Skeleton.createAttributes()
+                .add(Attributes.ATTACK_DAMAGE,5)
+                .add(Attributes.ARMOR,2)
+                .build());
     }
 
     @SubscribeEvent

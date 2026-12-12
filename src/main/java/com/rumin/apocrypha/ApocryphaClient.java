@@ -1,7 +1,11 @@
 package com.rumin.apocrypha;
 
 import com.rumin.apocrypha.client.BloodsuckingZombieRenderer;
+import com.rumin.apocrypha.client.SculkSkeletonRenderer;
+import com.rumin.apocrypha.client.SculkZombieRenderer;
 import com.rumin.apocrypha.entity.ModEntities;
+import com.rumin.apocrypha.entity.SculkSkeleton;
+import com.rumin.apocrypha.item.ModItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.VexRenderer;
 import net.neoforged.api.distmarker.Dist;
@@ -26,6 +30,8 @@ public class ApocryphaClient {
     static {
         ENTITY_RENDERERS.registerRenderer(ModEntities.BLOODSUCKING_ZOMBIE,BloodsuckingZombieRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.MINION_VEX,VexRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntities.SCULK_ZOMBIE, SculkZombieRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntities.SCULK_SKELETON, SculkSkeletonRenderer::new);
     }
 
     public ApocryphaClient(IEventBus modEventBus, ModContainer container) {

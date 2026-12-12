@@ -117,6 +117,7 @@ public class Apocrypha {
             event.accept(ModItems.SODOM_FIRE_AND_BRIMSTONE);
             event.accept(ModItems.PRAYER);
             event.accept(ModItems.ECHO_STAFF);
+            event.accept(ModItems.SHRIEK_HORN);
             event.accept(ModItems.SWORD_OF_SHECHEM);
             event.accept(ModItems.OOZING_SWORD);
         }
@@ -142,6 +143,8 @@ public class Apocrypha {
     public void addCreative12(BuildCreativeModeTabContentsEvent event){
         if (event.getTabKey()==CreativeModeTabs.SPAWN_EGGS){
             event.accept(ModItems.BLOODSUCKING_ZOMBIE_SPAWN_EGG);
+            event.accept(ModItems.SCULK_ZOMBIE_SPAWN_EGG);
+            event.accept(ModItems.SCULK_SKELETON_SPAWN_EGG);
         }
     }
 

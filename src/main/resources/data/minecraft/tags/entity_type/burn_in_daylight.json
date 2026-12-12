@@ -1,5 +1,7 @@
 {
   "values": [
-    "apocrypha:bloodsucking_zombie"
+    "apocrypha:bloodsucking_zombie",
+    "apocrypha:sculk_zombie",
+    "apocrypha:sculk_skeleton"
   ]
 }

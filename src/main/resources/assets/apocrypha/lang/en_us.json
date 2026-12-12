@@ -47,6 +47,7 @@
   "item.apocrypha.sodom_fire_and_brimstone": "Sodom's Fire and Brimstone",
   "item.apocrypha.prayer": "Prayer",
   "item.apocrypha.echo_staff": "Echo Staff",
+  "item.apocrypha.shriek_horn": "Shriek Horn",
   "item.apocrypha.sword_of_shechem": "Sword of Shechem",
   "item.apocrypha.oozing_sword": "Blood-Oozing Sword",
 
@@ -57,6 +58,8 @@
   "item.apocrypha.silver_ingot": "Silver Ingot",
 
   "item.apocrypha.bloodsucking_zombie_spawn_egg": "Bloodsucking Zombie Spawn Egg",
+  "item.apocrypha.sculk_zombie_spawn_egg": "Sculk Zombie Spawn Egg",
+  "item.apocrypha.sculk_skeleton_spawn_egg": "Sculk Skeleton Spawn Egg",
 
   "block.apocrypha.silver_block": "Block of Silver",
   "block.apocrypha.silver_ore": "Silver Ore",
@@ -75,6 +78,8 @@
 
   "entity.apocrypha.bloodsucking_zombie": "Bloodsucking Zombie",
   "entity.apocrypha.minion_vex": "Minion Vex",
+  "entity.apocrypha.sculk_zombie": "Sculk Zombie",
+  "entity.apocrypha.sculk_skeleton": "Sculk Skeleton",
 
   "enchantment.apocrypha.fool_upright": "The Fool",
 
